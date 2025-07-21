@@ -3,6 +3,7 @@ import json
 import httpx
 from typing import Dict, Any, List, Optional
 from pathlib import Path
+from langchain_aws import ChatBedrockConverse
 
 # Figma2React Integration
 class Figma2React:
@@ -147,8 +148,8 @@ class Figma2React:
         except Exception as e:
             return {"error": f"Failed to download image: {str(e)}"}
 
-    async def traverse_nodes_with_bedrock(self, file_key: str, depth: int = 3, 
-                                            bedrock_client=None, mcp_instance=None) -> Dict[str, Any]:
+    async def generate_react_components_from_figma_nodes(self, file_key: str, depth: int = 3, 
+                                                        bedrock_client=None, mcp_instance=None) -> Dict[str, Any]:
         """
         Traverse nodes using BFS and generate React code using Bedrock
         
@@ -158,6 +159,7 @@ class Figma2React:
         3. Include referenced components and styles
         4. Maintain prototype interactions
         5. Download images for nodes that contain image data
+        6. Generate React code for each level
         """
         try:
             # Get Figma data
@@ -272,47 +274,8 @@ class Figma2React:
                             for node_id, img_data in level_downloaded_images.items()
                         }
                     
-                    prompt = f"""
-                    Generate React component code for Figma design nodes at level {level}.
-                    
-                    Context:
-                    {json.dumps(model_input, indent=2)}
-                    
-                    Requirements:
-                    1. Create functional React components with proper hierarchy
-                    2. Apply CSS styling based on Figma properties (fills, strokes, effects, etc.)
-                    3. Handle layout constraints and positioning
-                    4. Implement prototype interactions as onClick handlers
-                    5. Use referenced components as reusable sub-components
-                    6. Apply referenced styles consistently
-                    7. Handle typography, colors, spacing, and effects
-                    8. Maintain component relationships and data flow
-                    9. {"Include downloaded images using proper img tags with local file paths" if model_has_vision else "Use image_metadata to create img tags with proper file paths for any images"}
-                    
-                    Return complete React code with components and styling.
-                    """
-                    
-                    try:
-                        react_code = await bedrock_client.chat_with_tools(prompt, mcp_instance)
-                        generated_components[f"level_{level}"] = {
-                            "parent_node": parent_node_clean,
-                            "nodes": level_nodes_clean,
-                            "referenced_components": referenced_components,
-                            "referenced_styles": referenced_styles_data,
-                            "prototype_interactions": prototype_interactions,
-                            "downloaded_images": level_downloaded_images,
-                            "react_code": react_code
-                        }
-                    except Exception as e:
-                        generated_components[f"level_{level}"] = {
-                            "parent_node": parent_node_clean,
-                            "nodes": level_nodes_clean,
-                            "referenced_components": referenced_components,
-                            "referenced_styles": referenced_styles_data,
-                            "prototype_interactions": prototype_interactions,
-                            "downloaded_images": level_downloaded_images,
-                            "error": f"Bedrock generation failed: {str(e)}"
-                        }
+                    await self.generate_react_code(bedrock_client,
+                                                mcp_instance, generated_components, level, level_nodes_clean, prototype_interactions, level_downloaded_images, parent_node_clean, referenced_components, referenced_styles_data, model_has_vision, model_input)
                 
                 # Prepare next level (BFS)
                 next_level_nodes = []
@@ -342,6 +305,66 @@ class Figma2React:
             
         except Exception as e:
             return {"error": f"Node traversal failed: {str(e)}"}
+
+    async def generate_react_code(self, bedrock_client, mcp_instance, generated_components, level, level_nodes_clean, prototype_interactions, level_downloaded_images, parent_node_clean, referenced_components, referenced_styles_data, model_has_vision, model_input):
+        prompt = f"""
+                    Generate React component code for Figma design nodes at level {level}.
+                    Context:
+                    {json.dumps(model_input, indent=2)}
+                    Requirements:
+                    1. Create functional React components with proper hierarchy
+                    2. Apply CSS styling based on Figma properties (fills, strokes, effects, etc.)
+                    3. Handle layout constraints and positioning
+                    4. Implement prototype interactions as onClick handlers
+                    5. Use referenced components as reusable sub-components
+                    6. Apply referenced styles consistently
+                    7. Handle typography, colors, spacing, and effects
+                    8. Maintain component relationships and data flow
+                    9. {"Include downloaded images using proper img tags with local file paths" if model_has_vision else "Use image_metadata to create img tags with proper file paths for any images"}
+                    Return complete React code with components and styling.
+                    """
+        
+        print(f"Generating React code with prompt: {prompt[:1000]}...")  # Log first 1000 chars of prompt
+                    
+        try:
+            # react_code = await bedrock_client.chat_with_tools(prompt, mcp_instance)
+            llm= ChatBedrockConverse(
+                model_id=bedrock_client.model_id,
+                aws_access_key_id= bedrock_client.aws_access_key_id,
+                aws_secret_access_key= bedrock_client.aws_secret_access_key,
+                aws_session_token= bedrock_client.aws_session_token,
+                region_name= bedrock_client.region_name,
+            )
+
+            messages = [
+                {"role": "system", "content": "You are a React code generator."},
+                {"role": "user", "content": prompt}
+            ]
+
+            react_code_request = await llm.invoke(messages=messages)
+            react_code =react_code_request.content
+            
+
+
+            generated_components[f"level_{level}"] = {
+                            "parent_node": parent_node_clean,
+                            "nodes": level_nodes_clean,
+                            "referenced_components": referenced_components,
+                            "referenced_styles": referenced_styles_data,
+                            "prototype_interactions": prototype_interactions,
+                            "downloaded_images": level_downloaded_images,
+                            "react_code": react_code
+                        }
+        except Exception as e:
+            generated_components[f"level_{level}"] = {
+                            "parent_node": parent_node_clean,
+                            "nodes": level_nodes_clean,
+                            "referenced_components": referenced_components,
+                            "referenced_styles": referenced_styles_data,
+                            "prototype_interactions": prototype_interactions,
+                            "downloaded_images": level_downloaded_images,
+                            "error": f"Bedrock generation failed: {str(e)}"
+                        }
     
     def _node_has_image_content(self, node: Dict[str, Any]) -> bool:
         """Check if a node contains image content that should be downloaded"""

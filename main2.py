@@ -218,6 +218,10 @@ Files:
         
     except Exception as e:
         return f"Error during image download: {str(e)}"
+    
+
+
+
 
 @mcp.tool()
 async def generate_react_from_figma(figma_url: str, figma_token: str = None, depth: int = 3) -> str:
@@ -252,7 +256,7 @@ async def generate_react_from_figma(figma_url: str, figma_token: str = None, dep
         except Exception as e:
             return f"Error initializing Bedrock client: {str(e)}"
         
-        result = await converter.traverse_nodes_with_bedrock(file_key, depth, bedrock_client, mcp)
+        result = await converter.generate_react_components_from_figma_nodes(file_key, depth, bedrock_client, mcp)
         
         if "error" in result:
             return f"React generation failed: {result['error']}"
@@ -349,3 +353,31 @@ Key features:
 - Breadth-first traversal with configurable depth
 - Production-ready MCP server implementation
 """
+
+
+
+
+@mcp.tool()
+def check_url_given():
+    pass
+
+@mcp.tool()
+def load_figma_url_content_into_file():
+    pass
+
+@mcp.tool()
+def parse_figma_tree():
+    pass
+
+@mcp.tool()
+def generate_react_code_for_figma_node():
+    pass
+
+@mcp.tool()
+def check_react_converted_code_status():
+    pass
+
+@mcp.resource()
+def peek_into_generated_react_code():
+    pass
+

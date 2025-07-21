@@ -112,15 +112,12 @@ class BedrockClaudeWithFastMCP:
         # Add user message
         conversation_history.append({"role": "user", "content": message})
         
-        # Get available tools
-        available_tools = self.get_available_tools(mcp_instance)
-        
+
         # Make request to Bedrock
         body = {
             "anthropic_version": "bedrock-2023-05-31",
             "max_tokens": 4000,
-            "messages": conversation_history,
-            "tools": available_tools if available_tools else None
+            "messages": conversation_history
         }
         
         response = self.bedrock.invoke_model(
