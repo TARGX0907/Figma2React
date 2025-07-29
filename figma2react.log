@@ -1,0 +1,584 @@
+2025-07-23 07:37:44,598 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 07:37:44,600 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 07:39:53,318 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 07:39:53,320 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 07:39:53,322 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 07:39:55,930 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/files/VTbVY17TlZQdX7WBU1Lz1a?geometry=paths "HTTP/1.1 200 OK"
+2025-07-23 07:40:04,548 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 07:40:04,551 - Figma2React - INFO - Extracting template to parkaway-app...
+2025-07-23 07:41:44,322 - Figma2React - INFO - React app 'parkaway-app' created instantly in 99.77 seconds
+2025-07-23 07:41:58,911 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 07:42:07,327 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 07:42:28,452 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 07:42:28,478 - Figma2React - WARNING - Failed to download image for node 93:48: 'FunctionTool' object is not callable
+2025-07-23 07:42:28,479 - Figma2React - WARNING - Failed to download image for node 34:279: 'FunctionTool' object is not callable
+2025-07-23 07:42:28,479 - Figma2React - WARNING - Failed to download image for node 93:84: 'FunctionTool' object is not callable
+2025-07-23 07:42:28,479 - Figma2React - WARNING - Failed to download image for node 93:80: 'FunctionTool' object is not callable
+2025-07-23 07:42:28,479 - Figma2React - WARNING - Failed to download image for node 26:45: 'FunctionTool' object is not callable
+2025-07-23 07:42:28,480 - Figma2React - WARNING - Failed to download image for node 93:79: 'FunctionTool' object is not callable
+2025-07-23 07:42:28,480 - Figma2React - WARNING - Failed to download image for node 34:205: 'FunctionTool' object is not callable
+2025-07-23 07:42:28,480 - Figma2React - WARNING - Failed to download image for node 93:52: 'FunctionTool' object is not callable
+2025-07-23 07:42:28,480 - Figma2React - WARNING - Failed to download image for node 93:81: 'FunctionTool' object is not callable
+2025-07-23 07:42:28,480 - Figma2React - WARNING - Failed to download image for node 93:77: 'FunctionTool' object is not callable
+2025-07-23 07:42:28,480 - Figma2React - WARNING - Failed to download image for node 14:77: 'FunctionTool' object is not callable
+2025-07-23 07:42:28,482 - Figma2React - WARNING - Failed to download image for node 93:82: 'FunctionTool' object is not callable
+2025-07-23 07:42:28,482 - Figma2React - WARNING - Failed to download image for node 93:78: 'FunctionTool' object is not callable
+2025-07-23 07:42:28,482 - Figma2React - WARNING - Failed to download image for node 93:83: 'FunctionTool' object is not callable
+2025-07-23 07:42:28,482 - Figma2React - WARNING - Failed to download image for node 28:58: 'FunctionTool' object is not callable
+2025-07-23 07:49:58,327 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 07:49:58,329 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 07:51:41,519 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 07:51:42,790 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=93%3A48&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:51:43,588 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=34%3A279&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:51:44,355 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=93%3A84&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:51:44,998 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=93%3A80&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:51:45,686 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=26%3A45&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:51:46,766 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=93%3A79&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:51:47,941 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=34%3A205&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:51:48,654 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=93%3A52&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:51:49,323 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=93%3A81&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:51:50,088 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=93%3A77&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:51:50,805 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=14%3A77&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:51:51,522 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=93%3A82&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:51:52,238 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=93%3A78&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:51:53,057 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=93%3A83&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:51:53,777 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/images/Parkaway?ids=28%3A58&format=png&scale=1.0 "HTTP/1.1 404 Not Found"
+2025-07-23 07:55:15,456 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 07:55:15,459 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 07:57:10,307 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 07:57:10,312 - Figma2React - INFO - Step 1: Converting Figma file to JSON...
+2025-07-23 08:09:26,489 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 08:09:26,493 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 08:09:26,496 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 08:09:49,927 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 08:09:49,932 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 08:09:49,936 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 08:10:37,103 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 08:10:37,107 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 08:10:37,111 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 08:10:37,155 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 08:10:37,157 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 10:42:44,966 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 10:42:44,971 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 10:42:44,981 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 10:42:45,060 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 10:42:45,073 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 10:42:45,128 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 10:44:22,254 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 10:44:22,298 - Figma2React - INFO - Converting Figma URL to JSON: https://www.figma.com/design/VTbVY17TlZQdX7WBU1Lz1a/Parkaway?node-id=0-1&p=f&t=h93eDf6o11tzQvoQ-0
+2025-07-23 10:44:22,300 - Figma2React - INFO - Extracted file key: VTbVY17TlZQdX7WBU1Lz1a
+2025-07-23 10:44:22,300 - Figma2React - INFO - Making Figma API request with params: {}
+2025-07-23 10:44:24,617 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/files/VTbVY17TlZQdX7WBU1Lz1a "HTTP/1.1 403 Forbidden"
+2025-07-23 10:46:29,209 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 10:46:29,214 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 10:46:29,223 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 10:46:29,272 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 10:46:29,275 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 10:46:29,282 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 10:46:30,489 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 10:46:30,491 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 10:46:30,524 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 10:47:06,117 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 10:47:06,121 - Figma2React - INFO - Converting Figma URL to JSON: https://www.figma.com/design/VTbVY17TlZQdX7WBU1Lz1a/Parkaway?node-id=0-1&p=f&t=h93eDf6o11tzQvoQ-0
+2025-07-23 10:47:06,121 - Figma2React - INFO - Extracted file key: VTbVY17TlZQdX7WBU1Lz1a
+2025-07-23 10:47:06,121 - Figma2React - INFO - Making Figma API request with params: {'geometry': 'paths'}
+2025-07-23 10:47:09,411 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/files/VTbVY17TlZQdX7WBU1Lz1a?geometry=paths "HTTP/1.1 200 OK"
+2025-07-23 10:47:10,739 - Figma2React - INFO - Successfully wrote JSON to parkaway_figma_data.json (1553150 bytes)
+2025-07-23 10:48:27,302 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 10:48:27,306 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 10:48:27,315 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 10:48:59,809 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 10:48:59,814 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 10:48:59,823 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 10:48:59,863 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 10:48:59,864 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 10:48:59,866 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 10:48:59,867 - mcp.server.lowlevel.server - WARNING - Tool 'extract_file_key' not listed, no validation will be performed
+2025-07-23 10:50:49,456 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 10:50:49,459 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 10:50:49,466 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 10:50:49,500 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 10:50:49,503 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 10:52:27,461 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 10:52:27,465 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 10:52:27,477 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 10:53:10,283 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 10:53:10,288 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 10:53:10,297 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 10:53:10,341 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 10:53:10,343 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 10:53:10,344 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 10:53:10,346 - Figma2React - INFO - Converting Figma URL to JSON: https://www.figma.com/design/VTbVY17TlZQdX7WBU1Lz1a/Parkaway?node-id=0-1&p=f&t=h93eDf6o11tzQvoQ-0
+2025-07-23 10:53:10,347 - Figma2React - INFO - Extracted file key: VTbVY17TlZQdX7WBU1Lz1a
+2025-07-23 10:53:10,347 - Figma2React - INFO - Making Figma API request with params: {'geometry': 'paths'}
+2025-07-23 10:53:13,398 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/files/VTbVY17TlZQdX7WBU1Lz1a?geometry=paths "HTTP/1.1 200 OK"
+2025-07-23 10:53:14,752 - Figma2React - INFO - Successfully wrote JSON to parkaway_figma_data.json (1553150 bytes)
+2025-07-23 10:53:21,611 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 10:53:21,613 - Figma2React - INFO - Getting page count from Figma JSON file: parkaway_figma_data.json
+2025-07-23 10:53:31,041 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 10:53:31,044 - Figma2React - INFO - Creating React app 'parkaway-react-app' from template...
+2025-07-23 10:53:31,044 - Figma2React - INFO - Extracting template to temporary location...
+2025-07-23 10:54:54,905 - Figma2React - INFO - Renaming react-template to parkaway-react-app
+2025-07-23 10:54:54,960 - Figma2React - INFO - Updating package.json with new app name...
+2025-07-23 10:54:54,964 - Figma2React - INFO - Successfully updated package.json
+2025-07-23 10:54:54,965 - Figma2React - INFO - React app 'parkaway-react-app' created successfully in 83.92 seconds
+2025-07-23 10:55:13,866 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 10:57:08,473 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 10:57:08,478 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 10:57:08,487 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 10:57:49,862 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 10:57:49,868 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 10:57:49,876 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 10:57:49,921 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 10:57:49,923 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 10:57:49,924 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 10:57:49,926 - Figma2React - INFO - Converting Figma URL to JSON: https://www.figma.com/design/VTbVY17TlZQdX7WBU1Lz1a/Parkaway?node-id=0-1&p=f&t=h93eDf6o11tzQvoQ-0
+2025-07-23 10:57:49,928 - Figma2React - INFO - Extracted file key: VTbVY17TlZQdX7WBU1Lz1a
+2025-07-23 10:57:49,928 - Figma2React - INFO - Making Figma API request with params: {}
+2025-07-23 10:57:53,215 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/files/VTbVY17TlZQdX7WBU1Lz1a "HTTP/1.1 200 OK"
+2025-07-23 10:57:54,430 - Figma2React - INFO - Successfully wrote JSON to figma_data.json (1041227 bytes)
+2025-07-23 10:58:01,156 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 10:58:01,159 - Figma2React - INFO - Getting page count from Figma JSON file: figma_data.json
+2025-07-23 10:59:09,073 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:04:27,462 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 11:04:27,467 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 11:04:27,477 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 11:04:55,790 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 11:04:55,793 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 11:04:55,801 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 11:05:41,738 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:05:41,740 - Figma2React - INFO - Getting page count from Figma JSON file: figma_data.json
+2025-07-23 11:05:49,569 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:05:49,572 - Figma2React - INFO - Creating React app 'my-figma-react-app' from template...
+2025-07-23 11:05:49,573 - Figma2React - INFO - Extracting template to temporary location...
+2025-07-23 11:07:09,670 - Figma2React - INFO - Renaming react-template to my-figma-react-app
+2025-07-23 11:07:09,722 - Figma2React - INFO - Updating package.json with new app name...
+2025-07-23 11:07:09,725 - Figma2React - INFO - Successfully updated package.json
+2025-07-23 11:07:09,725 - Figma2React - INFO - React app 'my-figma-react-app' created successfully in 80.15 seconds
+2025-07-23 11:07:16,193 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:07:26,476 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:07:26,478 - Figma2React - INFO - Writing to page 0 in Figma JSON file: figma_data.json
+2025-07-23 11:10:03,682 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 11:10:03,696 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 11:10:03,704 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 11:10:39,619 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:10:39,620 - Figma2React - INFO - Getting page count from Figma JSON file: figma_data.json
+2025-07-23 11:10:51,907 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:10:51,908 - Figma2React - INFO - Getting page count from Figma JSON file: parkaway_figma_data.json
+2025-07-23 11:14:05,574 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 11:14:05,577 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 11:14:05,584 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 11:14:05,640 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 11:14:05,642 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 11:14:05,648 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 11:14:35,971 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 11:14:35,973 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 11:14:35,976 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 11:14:36,002 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 11:14:36,003 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 11:15:55,731 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 11:15:55,734 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 11:15:55,738 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 11:16:32,143 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:16:32,146 - Figma2React - INFO - Converting Figma URL to JSON: https://www.figma.com/design/VTbVY17TlZQdX7WBU1Lz1a/Parkaway?node-id=0-1&p=f&t=h93eDf6o11tzQvoQ-0
+2025-07-23 11:16:32,147 - Figma2React - INFO - Extracted file key: VTbVY17TlZQdX7WBU1Lz1a
+2025-07-23 11:16:32,147 - Figma2React - INFO - Making Figma API request with params: {}
+2025-07-23 11:16:34,688 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/files/VTbVY17TlZQdX7WBU1Lz1a "HTTP/1.1 200 OK"
+2025-07-23 11:16:35,627 - Figma2React - INFO - Successfully wrote JSON to figma_data.json (1041227 bytes)
+2025-07-23 11:16:46,346 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:16:46,348 - Figma2React - INFO - Creating React app 'parkaway-app' from template...
+2025-07-23 11:16:46,349 - Figma2React - INFO - Extracting template to temporary location...
+2025-07-23 11:17:41,019 - Figma2React - INFO - Renaming react-template to parkaway-app
+2025-07-23 11:17:41,078 - Figma2React - INFO - Updating package.json with new app name...
+2025-07-23 11:17:41,088 - Figma2React - INFO - Successfully updated package.json
+2025-07-23 11:17:41,088 - Figma2React - INFO - React app 'parkaway-app' created successfully in 54.74 seconds
+2025-07-23 11:17:48,020 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:17:48,022 - Figma2React - INFO - Getting page count from Figma JSON file: figma_data.json
+2025-07-23 11:17:48,037 - Figma2React - ERROR - Failed to get page count: list indices must be integers or slices, not str
+2025-07-23 11:20:47,464 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 11:20:47,466 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 11:20:47,473 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 11:20:53,292 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:20:53,294 - Figma2React - INFO - Getting page count from Figma JSON file: figma_data.json
+2025-07-23 11:20:53,308 - Figma2React - ERROR - Failed to get page count: list indices must be integers or slices, not str
+2025-07-23 11:21:14,758 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 11:21:14,761 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 11:21:14,766 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 11:21:34,145 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 11:21:34,149 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 11:21:34,153 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 11:21:34,181 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 11:21:34,182 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 11:21:34,183 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:21:34,184 - Figma2React - INFO - Getting page count from Figma JSON file: figma_data.json
+2025-07-23 11:21:43,286 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:21:43,288 - Figma2React - INFO - Processing page 0 from figma_data.json
+2025-07-23 11:21:43,304 - Figma2React - ERROR - Failed to process page 0: list indices must be integers or slices, not str
+2025-07-23 11:22:51,613 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 11:22:51,629 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 11:22:51,639 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 11:23:38,618 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:23:38,619 - Figma2React - INFO - Getting page count from Figma JSON file: figma_data.json
+2025-07-23 11:24:11,463 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:24:11,466 - Figma2React - INFO - Processing page 0 from figma_data.json
+2025-07-23 11:24:11,486 - Figma2React - ERROR - Failed to process page 0: list indices must be integers or slices, not str
+2025-07-23 11:24:52,013 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:24:52,015 - Figma2React - INFO - Getting page count from Figma JSON file: figma_data.json
+2025-07-23 11:27:06,252 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:27:06,255 - Figma2React - INFO - Processing page 0 from figma_data.json
+2025-07-23 11:27:06,263 - Figma2React - ERROR - Failed to process page 0: list indices must be integers or slices, not str
+2025-07-23 11:32:53,845 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 11:32:53,848 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 11:32:53,854 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 11:33:35,084 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:33:35,086 - Figma2React - INFO - Getting page count from Figma JSON file: figma_data.json
+2025-07-23 11:33:41,657 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:33:41,660 - Figma2React - INFO - Processing page 0 from figma_data.json
+2025-07-23 11:33:41,675 - Figma2React - ERROR - Failed to process page 0: list indices must be integers or slices, not str
+2025-07-23 11:42:21,380 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 11:42:21,382 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 11:42:21,386 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 11:42:24,074 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:42:24,075 - Figma2React - INFO - Getting page count from Figma JSON file: figma_data.json
+2025-07-23 11:42:30,057 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:42:30,059 - Figma2React - INFO - Processing page 0 from figma_data.json
+2025-07-23 11:42:30,075 - Figma2React - ERROR - Failed to process page 0: list indices must be integers or slices, not str
+2025-07-23 11:45:37,758 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 11:45:37,763 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 11:45:37,772 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 11:46:49,424 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 11:46:49,429 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 11:46:49,434 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 11:46:49,472 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 11:46:49,473 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 11:46:49,473 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:46:49,474 - Figma2React - INFO - Getting page count from Figma JSON file: figma_data.json
+2025-07-23 11:46:56,895 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:46:56,898 - Figma2React - INFO - Processing page 0 from figma_data.json
+2025-07-23 11:46:56,914 - Figma2React - INFO - Total pages found: 11
+2025-07-23 11:46:56,914 - Figma2React - INFO - Processing page: iPhone 14 - 3
+2025-07-23 11:47:00,176 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 11:47:00,178 - Figma2React - INFO - Processing page 1 from figma_data.json
+2025-07-23 11:47:00,194 - Figma2React - INFO - Total pages found: 11
+2025-07-23 11:47:00,194 - Figma2React - INFO - Processing page: iPhone 14 - 12
+2025-07-23 13:14:27,285 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 13:14:27,287 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 13:14:27,295 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 13:15:02,912 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 13:15:02,913 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 13:15:02,918 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 13:15:02,953 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 13:15:02,954 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 13:15:02,959 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 13:15:03,498 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 13:15:03,499 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 13:15:03,512 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 13:18:46,660 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:18:46,664 - Figma2React - INFO - Converting Figma URL to JSON: https://www.figma.com/design/VTbVY17TlZQdX7WBU1Lz1a/Parkaway?node-id=0-1&p=f&t=h93eDf6o11tzQvoQ-0
+2025-07-23 13:18:46,664 - Figma2React - INFO - Extracted file key: VTbVY17TlZQdX7WBU1Lz1a
+2025-07-23 13:18:46,665 - Figma2React - INFO - Making Figma API request with params: {'geometry': 'paths'}
+2025-07-23 13:18:49,336 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/files/VTbVY17TlZQdX7WBU1Lz1a?geometry=paths "HTTP/1.1 200 OK"
+2025-07-23 13:18:50,425 - Figma2React - INFO - Successfully wrote JSON to figma_data.json (1553150 bytes)
+2025-07-23 13:20:01,103 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 13:20:01,106 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 13:20:01,110 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 13:20:01,140 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 13:20:01,141 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 13:20:50,905 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:20:50,908 - Figma2React - INFO - Converting Figma URL to JSON: https://www.figma.com/design/VTbVY17TlZQdX7WBU1Lz1a/Parkaway?node-id=0-1&p=f&t=h93eDf6o11tzQvoQ-0
+2025-07-23 13:20:50,909 - Figma2React - INFO - Extracted file key: VTbVY17TlZQdX7WBU1Lz1a
+2025-07-23 13:20:50,909 - Figma2React - INFO - Making Figma API request with params: {}
+2025-07-23 13:20:53,538 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/files/VTbVY17TlZQdX7WBU1Lz1a "HTTP/1.1 200 OK"
+2025-07-23 13:20:54,438 - Figma2React - INFO - Successfully wrote JSON to figma_data.json (1041227 bytes)
+2025-07-23 13:20:58,686 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:20:58,688 - Figma2React - INFO - Getting page count from Figma JSON file: figma_data.json
+2025-07-23 13:21:12,936 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:21:12,938 - Figma2React - INFO - Processing page 0 from figma_data.json
+2025-07-23 13:21:12,955 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:21:12,955 - Figma2React - INFO - Processing page: iPhone 14 - 3
+2025-07-23 13:21:22,181 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:21:22,183 - Figma2React - INFO - Creating React app 'figma-react-app' from template...
+2025-07-23 13:21:22,184 - Figma2React - INFO - Extracting template to temporary location...
+2025-07-23 13:22:16,921 - Figma2React - INFO - Renaming react-template to figma-react-app
+2025-07-23 13:22:16,999 - Figma2React - INFO - Updating package.json with new app name...
+2025-07-23 13:22:17,007 - Figma2React - INFO - Successfully updated package.json
+2025-07-23 13:22:17,007 - Figma2React - INFO - React app 'figma-react-app' created successfully in 54.82 seconds
+2025-07-23 13:24:00,908 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:24:00,911 - Figma2React - INFO - Processing page 0 from figma_data.json
+2025-07-23 13:24:00,927 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:24:00,927 - Figma2React - INFO - Processing page: iPhone 14 - 3
+2025-07-23 13:24:40,736 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:24:40,739 - Figma2React - INFO - Processing page 1 from figma_data.json
+2025-07-23 13:24:40,755 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:24:40,755 - Figma2React - INFO - Processing page: iPhone 14 - 12
+2025-07-23 13:26:24,769 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:26:24,772 - Figma2React - INFO - Processing page 2 from figma_data.json
+2025-07-23 13:26:24,785 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:26:24,785 - Figma2React - INFO - Processing page: iPhone 14 - 7
+2025-07-23 13:26:26,381 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:26:26,384 - Figma2React - INFO - Processing page 3 from figma_data.json
+2025-07-23 13:26:26,399 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:26:26,399 - Figma2React - INFO - Processing page: iPhone 14 - 11
+2025-07-23 13:26:27,674 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:26:27,676 - Figma2React - INFO - Processing page 4 from figma_data.json
+2025-07-23 13:26:27,692 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:26:27,692 - Figma2React - INFO - Processing page: 4171938_bell_book_booking_hotel_reservation_icon 1
+2025-07-23 13:26:28,700 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:26:28,703 - Figma2React - INFO - Processing page 5 from figma_data.json
+2025-07-23 13:26:28,719 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:26:28,720 - Figma2React - INFO - Processing page: iPhone 14 - 4
+2025-07-23 13:31:27,849 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 13:31:27,851 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 13:31:27,859 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 13:31:27,883 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 13:31:27,884 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 13:31:27,885 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:31:27,886 - Figma2React - INFO - Getting page count from Figma JSON file: figma_data.json
+2025-07-23 13:31:37,901 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:31:37,903 - Figma2React - INFO - Processing page 0 from figma_data.json
+2025-07-23 13:31:37,919 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:31:37,919 - Figma2React - INFO - Processing page: iPhone 14 - 3
+2025-07-23 13:31:54,407 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:31:54,409 - Figma2React - INFO - Processing page 1 from figma_data.json
+2025-07-23 13:31:54,424 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:31:54,424 - Figma2React - INFO - Processing page: iPhone 14 - 12
+2025-07-23 13:31:58,740 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:31:58,743 - Figma2React - INFO - Processing page 2 from figma_data.json
+2025-07-23 13:31:58,761 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:31:58,761 - Figma2React - INFO - Processing page: iPhone 14 - 7
+2025-07-23 13:32:00,116 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:32:00,118 - Figma2React - INFO - Processing page 3 from figma_data.json
+2025-07-23 13:32:00,133 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:32:00,133 - Figma2React - INFO - Processing page: iPhone 14 - 11
+2025-07-23 13:32:01,279 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:32:01,282 - Figma2React - INFO - Processing page 4 from figma_data.json
+2025-07-23 13:32:01,298 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:32:01,298 - Figma2React - INFO - Processing page: 4171938_bell_book_booking_hotel_reservation_icon 1
+2025-07-23 13:32:02,430 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:32:02,435 - Figma2React - INFO - Processing page 5 from figma_data.json
+2025-07-23 13:32:02,450 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:32:02,450 - Figma2React - INFO - Processing page: iPhone 14 - 4
+2025-07-23 13:32:22,629 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:32:22,631 - Figma2React - INFO - Processing page 6 from figma_data.json
+2025-07-23 13:32:22,645 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:32:22,645 - Figma2React - INFO - Processing page: iPhone 14 - 8
+2025-07-23 13:32:24,167 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:32:24,169 - Figma2React - INFO - Processing page 7 from figma_data.json
+2025-07-23 13:32:24,183 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:32:24,183 - Figma2React - INFO - Processing page: iPhone 14 - 5
+2025-07-23 13:32:25,442 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:32:25,444 - Figma2React - INFO - Processing page 8 from figma_data.json
+2025-07-23 13:32:25,459 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:32:25,459 - Figma2React - INFO - Processing page: iPhone 14 - 9
+2025-07-23 13:32:26,971 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:32:26,973 - Figma2React - INFO - Processing page 9 from figma_data.json
+2025-07-23 13:32:26,990 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:32:26,990 - Figma2React - INFO - Processing page: iPhone 14 - 6
+2025-07-23 13:32:28,455 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:32:28,457 - Figma2React - INFO - Processing page 10 from figma_data.json
+2025-07-23 13:32:28,473 - Figma2React - INFO - Total pages found: 11
+2025-07-23 13:32:28,473 - Figma2React - INFO - Processing page: iPhone 14 - 10
+2025-07-23 13:52:13,661 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 13:52:13,663 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 13:52:13,668 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 13:54:18,023 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 13:54:18,024 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 13:54:18,029 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 13:54:18,054 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 13:54:18,055 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 13:55:15,838 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 13:55:15,840 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 13:55:15,845 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 13:55:20,365 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:55:20,368 - Figma2React - INFO - Converting Figma URL to JSON: https://www.figma.com/design/VTbVY17TlZQdX7WBU1Lz1a/Parkaway?node-id=2-7&t=wu0LLr8IMgmre4zd-0
+2025-07-23 13:55:20,368 - Figma2React - INFO - Extracted file key: VTbVY17TlZQdX7WBU1Lz1a
+2025-07-23 13:55:20,368 - Figma2React - INFO - Making Figma API request with params: {}
+2025-07-23 13:55:22,842 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/files/VTbVY17TlZQdX7WBU1Lz1a "HTTP/1.1 200 OK"
+2025-07-23 13:55:23,739 - Figma2React - INFO - Successfully wrote JSON to figma_data.json (1040090 bytes)
+2025-07-23 13:55:33,340 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:55:33,341 - Figma2React - INFO - Getting page count from Figma JSON file: C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 13:55:44,902 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:55:44,904 - Figma2React - INFO - Creating React app 'react_app' from template...
+2025-07-23 13:55:44,909 - Figma2React - INFO - Extracting template to temporary location...
+2025-07-23 13:56:41,946 - Figma2React - INFO - Renaming react-template to react_app
+2025-07-23 13:56:42,011 - Figma2React - INFO - Updating package.json with new app name...
+2025-07-23 13:56:42,012 - Figma2React - INFO - Successfully updated package.json
+2025-07-23 13:56:42,013 - Figma2React - INFO - React app 'react_app' created successfully in 57.11 seconds
+2025-07-23 13:56:50,428 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:56:50,431 - Figma2React - INFO - Processing page 0 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 13:56:50,446 - Figma2React - INFO - Total pages found: 10
+2025-07-23 13:56:50,446 - Figma2React - INFO - Processing page: iPhone 14 - 3
+2025-07-23 13:58:03,229 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 13:58:03,232 - Figma2React - INFO - Writing React components for page 0 in react app directory: C:\SPIKE-TASKS\Figma2React\react_app
+2025-07-23 13:58:03,236 - Figma2React - INFO - React code for page 0 written to C:\SPIKE-TASKS\Figma2React\react_app\src\pages\Page0.jsx
+2025-07-23 13:58:12,444 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 14:49:24,720 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 14:49:24,723 - Figma2React - INFO - Processing page 0 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 14:49:24,734 - Figma2React - INFO - Total pages found: 10
+2025-07-23 14:49:24,735 - Figma2React - INFO - Processing page: iPhone 14 - 3
+2025-07-23 14:50:45,178 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 14:50:45,191 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 14:50:45,196 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 14:50:52,954 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 14:50:52,956 - Figma2React - INFO - Processing page 0 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 14:50:52,968 - Figma2React - INFO - Total pages found: 10
+2025-07-23 14:50:52,968 - Figma2React - INFO - Processing page: iPhone 14 - 3
+2025-07-23 14:58:11,209 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 14:58:11,232 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 14:58:11,241 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 14:59:20,710 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 14:59:20,713 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 14:59:20,717 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 15:00:18,870 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:00:18,874 - Figma2React - INFO - Converting Figma URL to JSON: https://www.figma.com/design/VTbVY17TlZQdX7WBU1Lz1a/Parkaway?node-id=2-7&t=wu0LLr8IMgmre4zd-0
+2025-07-23 15:00:18,874 - Figma2React - INFO - Extracted file key: VTbVY17TlZQdX7WBU1Lz1a
+2025-07-23 15:00:18,874 - Figma2React - INFO - Making Figma API request with params: {}
+2025-07-23 15:00:21,718 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/files/VTbVY17TlZQdX7WBU1Lz1a "HTTP/1.1 200 OK"
+2025-07-23 15:00:22,649 - Figma2React - INFO - Successfully wrote JSON to figma_data.json (1040090 bytes)
+2025-07-23 15:00:37,143 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:00:37,144 - Figma2React - INFO - Getting page count from Figma JSON file: C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 15:00:42,604 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:00:42,606 - Figma2React - INFO - Processing page 0 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 15:00:42,623 - Figma2React - INFO - Total pages found: 10
+2025-07-23 15:00:42,624 - Figma2React - INFO - Processing page: iPhone 14 - 3
+2025-07-23 15:00:52,623 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:00:52,626 - Figma2React - INFO - Processing page 1 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 15:00:52,641 - Figma2React - INFO - Total pages found: 10
+2025-07-23 15:00:52,641 - Figma2React - INFO - Processing page: iPhone 14 - 12
+2025-07-23 15:01:01,444 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:01:01,446 - Figma2React - INFO - Processing page 2 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 15:01:01,462 - Figma2React - INFO - Total pages found: 10
+2025-07-23 15:01:01,462 - Figma2React - INFO - Processing page: iPhone 14 - 7
+2025-07-23 15:01:07,125 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:01:07,128 - Figma2React - INFO - Processing page 3 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 15:01:07,143 - Figma2React - INFO - Total pages found: 10
+2025-07-23 15:01:07,144 - Figma2React - INFO - Processing page: iPhone 14 - 11
+2025-07-23 15:01:12,403 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:01:12,406 - Figma2React - INFO - Processing page 4 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 15:01:12,422 - Figma2React - INFO - Total pages found: 10
+2025-07-23 15:01:12,423 - Figma2React - INFO - Processing page: iPhone 14 - 4
+2025-07-23 15:01:21,822 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:01:21,825 - Figma2React - INFO - Processing page 5 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 15:01:21,840 - Figma2React - INFO - Total pages found: 10
+2025-07-23 15:01:21,841 - Figma2React - INFO - Processing page: iPhone 14 - 8
+2025-07-23 15:01:28,892 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:01:28,894 - Figma2React - INFO - Processing page 6 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 15:01:28,911 - Figma2React - INFO - Total pages found: 10
+2025-07-23 15:01:28,911 - Figma2React - INFO - Processing page: iPhone 14 - 5
+2025-07-23 15:01:34,041 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:01:34,043 - Figma2React - INFO - Processing page 7 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 15:01:34,051 - Figma2React - INFO - Total pages found: 10
+2025-07-23 15:01:34,051 - Figma2React - INFO - Processing page: iPhone 14 - 9
+2025-07-23 15:02:28,067 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:02:28,070 - Figma2React - INFO - Processing page 8 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 15:02:28,082 - Figma2React - INFO - Total pages found: 10
+2025-07-23 15:02:28,082 - Figma2React - INFO - Processing page: iPhone 14 - 6
+2025-07-23 15:02:29,119 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:02:29,120 - Figma2React - INFO - Processing page 9 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 15:02:29,128 - Figma2React - INFO - Total pages found: 10
+2025-07-23 15:02:29,128 - Figma2React - INFO - Processing page: iPhone 14 - 10
+2025-07-23 15:02:35,538 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:02:44,721 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:02:44,724 - Figma2React - INFO - Writing React components for page 0 in react app directory: react_app
+2025-07-23 15:02:44,726 - Figma2React - INFO - React code for page 0 written to react_app\src\pages\Page0.jsx
+2025-07-23 15:02:52,983 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:02:52,984 - Figma2React - INFO - Writing React components for page 1 in react app directory: react_app
+2025-07-23 15:02:52,987 - Figma2React - INFO - React code for page 1 written to react_app\src\pages\Page1.jsx
+2025-07-23 15:02:53,951 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:02:53,954 - Figma2React - INFO - Writing React components for page 2 in react app directory: react_app
+2025-07-23 15:02:53,956 - Figma2React - INFO - React code for page 2 written to react_app\src\pages\Page2.jsx
+2025-07-23 15:03:00,860 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:03:00,862 - Figma2React - INFO - Writing React components for page 3 in react app directory: react_app
+2025-07-23 15:03:00,865 - Figma2React - INFO - React code for page 3 written to react_app\src\pages\Page3.jsx
+2025-07-23 15:03:01,620 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:03:01,621 - Figma2React - INFO - Writing React components for page 4 in react app directory: react_app
+2025-07-23 15:03:01,622 - Figma2React - INFO - React code for page 4 written to react_app\src\pages\Page4.jsx
+2025-07-23 15:03:05,068 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:03:05,070 - Figma2React - INFO - Writing React components for page 5 in react app directory: react_app
+2025-07-23 15:03:05,073 - Figma2React - INFO - React code for page 5 written to react_app\src\pages\Page5.jsx
+2025-07-23 15:03:05,750 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:03:05,752 - Figma2React - INFO - Writing React components for page 6 in react app directory: react_app
+2025-07-23 15:03:05,790 - Figma2React - INFO - React code for page 6 written to react_app\src\pages\Page6.jsx
+2025-07-23 15:03:10,159 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:03:10,163 - Figma2React - INFO - Writing React components for page 7 in react app directory: react_app
+2025-07-23 15:03:10,165 - Figma2React - INFO - React code for page 7 written to react_app\src\pages\Page7.jsx
+2025-07-23 15:03:10,915 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:03:10,918 - Figma2React - INFO - Writing React components for page 8 in react app directory: react_app
+2025-07-23 15:03:10,920 - Figma2React - INFO - React code for page 8 written to react_app\src\pages\Page8.jsx
+2025-07-23 15:03:16,898 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:03:16,899 - Figma2React - INFO - Writing React components for page 9 in react app directory: react_app
+2025-07-23 15:03:16,901 - Figma2React - INFO - React code for page 9 written to react_app\src\pages\Page9.jsx
+2025-07-23 15:06:28,241 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-23 15:06:28,243 - Figma2React - INFO - Processing page 0 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-23 15:06:28,256 - Figma2React - INFO - Total pages found: 10
+2025-07-23 15:06:28,256 - Figma2React - INFO - Processing page: iPhone 14 - 3
+2025-07-23 15:11:19,179 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 15:11:19,184 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 15:11:19,190 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 15:47:56,377 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 15:47:56,382 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 15:47:56,394 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 15:47:57,270 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 15:47:57,272 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 15:47:58,010 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 15:57:58,993 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 15:57:59,004 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 16:07:58,992 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 16:07:59,003 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 16:17:58,990 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 16:17:58,998 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 16:27:58,977 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 16:27:58,994 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 16:37:58,968 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 16:37:58,976 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 16:48:52,968 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 16:48:52,981 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 16:58:52,957 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 16:58:53,100 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 17:08:52,959 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 17:08:53,075 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 17:30:53,377 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 17:30:53,458 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-23 17:47:17,080 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-23 17:47:17,089 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-23 17:47:17,114 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-23 17:47:18,051 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-23 17:47:18,055 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-23 17:47:18,432 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-28 16:40:34,092 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-28 16:40:34,095 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-28 16:40:34,104 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-28 16:40:34,214 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-28 16:40:34,216 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-28 16:40:34,266 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-28 16:40:35,085 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-28 16:40:35,087 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-28 16:40:35,264 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-28 16:50:35,928 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-28 16:50:35,935 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-29 17:02:40,745 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-29 17:02:40,751 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-29 17:02:40,764 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-29 17:02:40,940 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-29 17:02:41,037 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-29 17:02:41,512 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-29 17:06:02,022 - Figma2React - INFO - Starting Figma2React MCP Server...
+2025-07-29 17:06:02,028 - Figma2React - INFO - FastMCP instance created successfully
+2025-07-29 17:06:02,038 - Figma2React - INFO - Figma2React MCP Server initialized successfully
+2025-07-29 17:06:02,079 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-07-29 17:06:02,081 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-07-29 17:06:02,083 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-29 17:06:02,085 - Figma2React - INFO - Converting Figma URL to JSON: https://www.figma.com/design/VTbVY17TlZQdX7WBU1Lz1a/Parkaway?t=B1hwN8BTsMz4elBJ-0
+2025-07-29 17:06:02,085 - Figma2React - INFO - Extracted file key: VTbVY17TlZQdX7WBU1Lz1a
+2025-07-29 17:06:02,085 - Figma2React - INFO - Making Figma API request with params: {}
+2025-07-29 17:06:05,497 - httpx - INFO - HTTP Request: GET https://api.figma.com/v1/files/VTbVY17TlZQdX7WBU1Lz1a "HTTP/1.1 200 OK"
+2025-07-29 17:06:06,225 - Figma2React - INFO - Successfully wrote JSON to figma_data.json (1048177 bytes)
+2025-07-29 17:06:45,176 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-29 17:06:45,179 - Figma2React - INFO - Getting page count from Figma JSON file: C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-29 17:07:14,214 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-07-29 17:07:14,218 - Figma2React - INFO - Processing page 0 from C:\SPIKE-TASKS\Figma2React\figma_data.json
+2025-07-29 17:07:14,240 - Figma2React - INFO - Total pages found: 10
+2025-07-29 17:07:14,240 - Figma2React - INFO - Processing page: iPhone 14 - 3
+2025-07-29 17:07:14,241 - Figma2React - INFO - Found 1 image nodes to process on page 0
+2025-07-29 17:12:38,920 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-07-29 17:12:38,931 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest

@@ -2,12 +2,12 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "Start Parkaway React App",
+			"label": "Start Figma2React MCP Server",
 			"type": "shell",
-			"command": "npm",
+			"command": "uv",
 			"args": [
 				"run",
-				"dev"
+				"main.py"
 			],
 			"group": "build",
 			"isBackground": true,
