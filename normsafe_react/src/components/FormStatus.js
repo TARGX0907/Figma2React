@@ -1,5 +1,5 @@
 import React from 'react';
-import './FormStatus.css';
+import '../styles/FormStatus.css';
 
 const FormStatus = ({ 
   status = 'incomplete', 

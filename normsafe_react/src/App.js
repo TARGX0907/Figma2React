@@ -1,43 +1,101 @@
-import React, { useState, useEffect } from 'react';
-import ReviewPage from './pages/ReviewPage';
-import LoadingPage from './pages/LoadingPage';
-import './styles/variables.css';
+import React, { useState } from 'react';
 import './App.css';
+import LoadingPage from './pages/LoadingPage';
+import ReviewPage from './pages/ReviewPage';
+import StepCompletionPage from './pages/StepCompletionPage';
+import SuccessCompletionPage from './pages/SuccessCompletionPage';
+import LoadingCompletionPage from './pages/LoadingCompletionPage';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('loading');
 
-  // Simulate loading process
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setCurrentPage('review');
-    }, 3000); // 3 second loading time
+  const handleNavigateHome = () => {
+    setCurrentPage('loading');
+  };
 
-    return () => clearTimeout(timer);
-  }, []);
-
-  const handleLoadingComplete = () => {
+  const handleNavigateReview = () => {
     setCurrentPage('review');
+  };
+
+  const handleNavigateStepCompletion = () => {
+    setCurrentPage('step-completion');
+  };
+
+  const handleNavigateSuccessCompletion = () => {
+    setCurrentPage('success-completion');
+  };
+
+  const handleNavigateLoadingCompletion = () => {
+    setCurrentPage('loading-completion');
   };
 
   const renderCurrentPage = () => {
     switch (currentPage) {
       case 'loading':
         return (
-          <LoadingPage 
-            onComplete={handleLoadingComplete}
-            loadingText="Initializing NormSafe..."
+          <LoadingPage
+            onNavigateHome={handleNavigateHome}
+            onNavigateReview={handleNavigateReview}
+            onNavigateStepCompletion={handleNavigateStepCompletion}
+            onNavigateSuccessCompletion={handleNavigateSuccessCompletion}
+            onNavigateLoadingCompletion={handleNavigateLoadingCompletion}
           />
         );
       case 'review':
-        return <ReviewPage />;
+        return (
+          <ReviewPage
+            onNavigateHome={handleNavigateHome}
+            onNavigateReview={handleNavigateReview}
+            onNavigateStepCompletion={handleNavigateStepCompletion}
+            onNavigateSuccessCompletion={handleNavigateSuccessCompletion}
+            onNavigateLoadingCompletion={handleNavigateLoadingCompletion}
+          />
+        );
+      case 'step-completion':
+        return (
+          <StepCompletionPage
+            onNavigateHome={handleNavigateHome}
+            onNavigateReview={handleNavigateReview}
+            onNavigateStepCompletion={handleNavigateStepCompletion}
+            onNavigateSuccessCompletion={handleNavigateSuccessCompletion}
+            onNavigateLoadingCompletion={handleNavigateLoadingCompletion}
+          />
+        );
+      case 'success-completion':
+        return (
+          <SuccessCompletionPage
+            onNavigateHome={handleNavigateHome}
+            onNavigateReview={handleNavigateReview}
+            onNavigateStepCompletion={handleNavigateStepCompletion}
+            onNavigateSuccessCompletion={handleNavigateSuccessCompletion}
+            onNavigateLoadingCompletion={handleNavigateLoadingCompletion}
+          />
+        );
+      case 'loading-completion':
+        return (
+          <LoadingCompletionPage
+            onNavigateHome={handleNavigateHome}
+            onNavigateReview={handleNavigateReview}
+            onNavigateStepCompletion={handleNavigateStepCompletion}
+            onNavigateSuccessCompletion={handleNavigateSuccessCompletion}
+            onNavigateLoadingCompletion={handleNavigateLoadingCompletion}
+          />
+        );
       default:
-        return <LoadingPage onComplete={handleLoadingComplete} />;
+        return (
+          <LoadingPage
+            onNavigateHome={handleNavigateHome}
+            onNavigateReview={handleNavigateReview}
+            onNavigateStepCompletion={handleNavigateStepCompletion}
+            onNavigateSuccessCompletion={handleNavigateSuccessCompletion}
+            onNavigateLoadingCompletion={handleNavigateLoadingCompletion}
+          />
+        );
     }
   };
 
   return (
-    <div className="app" id="main-content">
+    <div className="App">
       {renderCurrentPage()}
     </div>
   );

@@ -1,10 +1,13 @@
+/* Import CSS Variables */
+@import './styles/variables.css';
+
 /* Global App Styles */
-.app {
+.App {
   min-height: 100vh;
   font-family: var(--font-family);
   line-height: 1.6;
-  color: var(--color-text);
-  background-color: var(--color-background);
+  color: var(--text-primary);
+  background-color: var(--background-primary);
 }
 
 /* Global Resets */
@@ -19,11 +22,14 @@ body {
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-family);
+  background-color: var(--background-primary);
+  color: var(--text-primary);
 }
 
 /* Focus styles for accessibility */
 :focus {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--primary-color);
   outline-offset: 2px;
 }
 
@@ -69,12 +75,12 @@ img {
   position: absolute;
   top: -40px;
   left: 6px;
-  background: var(--color-primary);
-  color: var(--color-white);
+  background: var(--primary-color);
+  color: var(--text-on-primary);
   padding: 8px;
   text-decoration: none;
   z-index: 9999;
-  border-radius: var(--border-radius);
+  border-radius: var(--border-radius-sm);
 }
 
 .skip-link:focus {
@@ -83,7 +89,7 @@ img {
 
 /* High contrast mode improvements */
 @media (prefers-contrast: high) {
-  .app {
+  .App {
     background-color: white;
     color: black;
   }
@@ -91,9 +97,9 @@ img {
 
 /* Dark mode support */
 @media (prefers-color-scheme: dark) {
-  .app {
-    background-color: var(--color-background-dark, #121212);
-    color: var(--color-text-dark, #ffffff);
+  .App {
+    background-color: #121212;
+    color: #ffffff;
   }
 }
 
@@ -112,7 +118,7 @@ img {
 
 /* Print styles */
 @media print {
-  .app {
+  .App {
     background: white;
     color: black;
   }

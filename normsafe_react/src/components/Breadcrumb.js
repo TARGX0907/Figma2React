@@ -1,5 +1,5 @@
 import React from 'react';
-import './Breadcrumb.css';
+import '../styles/Breadcrumb.css';
 
 const Breadcrumb = ({ items = [] }) => {
   return (

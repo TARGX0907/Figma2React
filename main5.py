@@ -658,7 +658,7 @@ async def read_from_file(appName: str, filename: str) -> Dict[str, Any]:
             "error": "File not found"
         }
     try:    
-        with open(filename, 'r') as file:
+        with open(file_path, 'r') as file:
             content = file.read()
         return {
             "success": True,

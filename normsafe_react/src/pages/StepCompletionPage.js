@@ -5,9 +5,9 @@ import Breadcrumb from '../components/Breadcrumb';
 import FormStatus from '../components/FormStatus';
 import Button from '../components/Button';
 import NavigationCard from '../components/NavigationCard';
-import './StepCompletionPage.css';
+import '../styles/StepCompletionPage.css';
 
-const StepCompletionPage = () => {
+const StepCompletionPage = ({ onNavigateToReview, onNavigateToSuccess }) => {
   const breadcrumbItems = [
     { 
       label: 'Home', 
@@ -35,7 +35,10 @@ const StepCompletionPage = () => {
 
   const handleCompleteForm = () => {
     console.log('Complete form clicked');
-    // Navigate to next step or submit form
+    // Navigate to success completion page
+    if (onNavigateToSuccess) {
+      onNavigateToSuccess();
+    }
   };
 
   const handleNavigationClick = (item, index) => {

@@ -1,5 +1,5 @@
 import React from 'react';
-import './NavigationCard.css';
+import '../styles/NavigationCard.css';
 
 const NavigationCard = ({ 
   title = 'Navigation',

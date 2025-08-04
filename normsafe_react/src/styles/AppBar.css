@@ -5,8 +5,8 @@
   left: 0;
   right: 0;
   z-index: 1100;
-  background-color: var(--color-primary);
-  color: var(--color-white);
+  background-color: var(--primary-color);
+  color: var(--text-on-primary);
   box-shadow: var(--elevation-2);
   height: 64px;
 }
@@ -95,7 +95,7 @@
   letter-spacing: 0.066em;
   line-height: 1.5;
   margin: 0;
-  color: var(--color-white);
+  color: var(--text-on-primary);
 }
 
 .app-bar__right {
@@ -112,7 +112,7 @@
   height: 40px;
   border: none;
   background: transparent;
-  color: var(--color-white);
+  color: var(--text-on-primary);
   border-radius: 50%;
   cursor: pointer;
   transition: background-color var(--transition-fast);
@@ -123,7 +123,7 @@
 }
 
 .app-bar__icon-button:focus {
-  outline: 2px solid var(--color-white);
+  outline: 2px solid var(--text-on-primary);
   outline-offset: 2px;
 }
 
@@ -147,7 +147,7 @@
 }
 
 .app-bar__user-menu:focus {
-  outline: 2px solid var(--color-white);
+  outline: 2px solid var(--text-on-primary);
   outline-offset: 2px;
 }
 
@@ -155,7 +155,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: var(--color-primary-light);
+  background-color: var(--primary-light);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -166,7 +166,7 @@
   font-family: var(--font-family);
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-regular);
-  color: var(--color-primary);
+  color: var(--primary-color);
   letter-spacing: 0.14em;
 }
 

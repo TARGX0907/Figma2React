@@ -2,9 +2,9 @@
 .loading-page {
   min-height: 100vh;
   background: linear-gradient(135deg, 
-    var(--color-primary-light) 0%, 
-    var(--color-background) 50%, 
-    var(--color-primary-light) 100%
+    var(--background-secondary) 0%, 
+    var(--background-primary) 50%, 
+    var(--background-secondary) 100%
   );
   position: relative;
   overflow-x: hidden;
@@ -86,7 +86,7 @@
   .loading-page {
     background: linear-gradient(135deg, 
       rgba(14, 80, 150, 0.1) 0%, 
-      var(--color-background-dark, #121212) 50%, 
+      #121212 50%, 
       rgba(14, 80, 150, 0.1) 100%
     );
   }
@@ -110,7 +110,7 @@
 /* High contrast mode */
 @media (prefers-contrast: high) {
   .loading-page {
-    background: var(--color-white);
+    background: var(--background-primary);
   }
   
   .loading-page__overlay {

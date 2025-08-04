@@ -1,6 +1,34 @@
 /* CSS Variables for NormSafe Design System */
 :root {
-  /* Colors */
+  /* Primary Colors */
+  --primary-color: #0e5096;
+  --primary-light: #dde7f6;
+  --primary-dark: #0a3f73;
+  
+  /* Background Colors */
+  --background-primary: #ffffff;
+  --background-secondary: #ecf6ff;
+  --background-accent: #ecf6ff;
+  --background-hover: rgba(0, 0, 0, 0.04);
+  
+  /* Text Colors */
+  --text-primary: rgba(0, 0, 0, 0.87);
+  --text-secondary: rgba(0, 0, 0, 0.6);
+  --text-disabled: rgba(0, 0, 0, 0.38);
+  --text-on-primary: #ffffff;
+  
+  /* Border Colors */
+  --border-light: rgba(0, 0, 0, 0.12);
+  --border-medium: rgba(0, 0, 0, 0.23);
+  --border-dark: rgba(0, 0, 0, 0.42);
+  
+  /* Status Colors */
+  --success-color: #2e7d32;
+  --error-color: #d32f2f;
+  --warning-color: #f57c00;
+  --info-color: #1976d2;
+  
+  /* Legacy Support - keeping old variable names */
   --color-primary: #0e5096;
   --color-white: #ffffff;
   --color-text-primary: rgba(0, 0, 0, 0.87);
@@ -25,6 +53,7 @@
   --font-size-body2: 14px;
   --font-size-caption: 12px;
   --font-size-chip-label: 13px;
+  --font-size-lg: 20px;
   
   /* Spacing */
   --spacing-xs: 4px;
@@ -39,8 +68,19 @@
   --border-radius-lg: 12px;
   --border-radius-round: 50%;
   
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  
   /* Shadows */
   --elevation-1: 0px 2px 1px -1px rgba(0,0,0,0.2), 
                 0px 1px 1px 0px rgba(0,0,0,0.14), 
                 0px 1px 3px 0px rgba(0,0,0,0.12);
+  --elevation-2: 0px 3px 1px -2px rgba(0,0,0,0.2),
+                0px 2px 2px 0px rgba(0,0,0,0.14),
+                0px 1px 5px 0px rgba(0,0,0,0.12);
+  --elevation-3: 0px 3px 3px -2px rgba(0,0,0,0.2),
+                0px 3px 4px 0px rgba(0,0,0,0.14),
+                0px 1px 8px 0px rgba(0,0,0,0.12);
 }
