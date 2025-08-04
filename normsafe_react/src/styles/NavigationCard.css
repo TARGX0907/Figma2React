@@ -1,0 +1,125 @@
+/* NavigationCard Component Styles */
+.navigation-card {
+  background-color: var(--color-background-paper);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--elevation-1);
+  overflow: hidden;
+  width: 100%;
+  max-width: 320px;
+}
+
+.navigation-card__header {
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-sm);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.navigation-card__title {
+  margin: 0;
+  font-size: var(--font-size-h6);
+  line-height: var(--line-height-h6);
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.navigation-card__nav {
+  padding: var(--spacing-xs) 0;
+}
+
+.navigation-card__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navigation-card__item {
+  margin: 0;
+}
+
+.navigation-card__link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  background: none;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-size: var(--font-size-body1);
+  line-height: var(--line-height-body1);
+  text-align: left;
+  gap: var(--spacing-sm);
+}
+
+.navigation-card__link:hover {
+  background-color: var(--color-action-hover);
+}
+
+.navigation-card__link:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+  background-color: var(--color-action-hover);
+}
+
+.navigation-card__link--active {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.navigation-card__link--active:hover {
+  background-color: var(--color-primary-light);
+}
+
+.navigation-card__link:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.navigation-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.navigation-card__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navigation-card__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background-color: var(--color-primary);
+  color: white;
+  border-radius: 10px;
+  font-size: var(--font-size-caption);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.navigation-card__link--active .navigation-card__badge {
+  background-color: var(--color-primary-dark);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .navigation-card {
+    max-width: 100%;
+  }
+  
+  .navigation-card__link {
+    padding: var(--spacing-md);
+  }
+}

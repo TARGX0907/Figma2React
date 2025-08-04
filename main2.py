@@ -268,9 +268,6 @@ Files:
         return f"Error during image download: {str(e)}"
     
 
-
-
-
 @mcp.tool()
 async def generate_react_from_figma(figma_url: str, figma_token: str = None, depth: int = 3) -> str:
     """

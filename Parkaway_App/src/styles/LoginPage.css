@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica+SC&display=swap');
+@import './variables.css';
+
+.login-page {
+  font-family: var(--font-family-main);
+  max-width: 390px;
+  height: 100vh;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/public/images/image_5.svg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.5;
+  mix-blend-mode: hard-light;
+  z-index: -1;
+}
+
+.header {
+  padding-top: var(--spacing-lg);
+}
+
+.logo-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  width: 303px;
+  height: 127px;
+}
+
+.logo-text {
+  position: absolute;
+  font-size: var(--font-size-large);
+  color: var(--primary-text);
+  margin: 0;
+  z-index: 1;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-lg);
+}
+
+.signup-title, .login-title {
+  font-size: var(--font-size-medium);
+  margin: var(--spacing-md) 0;
+  text-align: center;
+}
+
+.separator {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  margin: var(--spacing-md) 0;
+}
+
+.or-text {
+  font-size: var(--font-size-medium);
+  background-color: var(--background-color);
+  padding: 0 var(--spacing-sm);
+  position: relative;
+}
+
+.login-form {
+  width: 100%;
+  margin-top: var(--spacing-md);
+}
+
+.form-group {
+  margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+  font-size: var(--font-size-small);
+  display: block;
+  margin-bottom: var(--spacing-xs);
+}
+
+.form-group input {
+  width: 100%;
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-small);
+  padding: var(--spacing-xs);
+  border: none;
+  border-bottom: 1px solid var(--primary-text);
+  background-color: transparent;
+}
+
+.password-indicators {
+  display: flex;
+  justify-content: center;
+  margin: var(--spacing-md) 0;
+}
+
+.password-dot {
+  width: 16px;
+  height: 16px;
+  background-color: var(--primary-text);
+  border-radius: 50%;
+  margin: 0 4px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  margin: var(--spacing-md) 0;
+}
+
+.remember-me input {
+  margin-right: var(--spacing-xs);
+  width: 24px;
+  height: 24px;
+}
+
+.login-button {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.arrow-icon {
+  font-size: 20px;
+}

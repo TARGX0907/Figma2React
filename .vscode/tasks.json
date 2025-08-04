@@ -7,7 +7,9 @@
 			"command": "uv",
 			"args": [
 				"run",
-				"main.py"
+				"main3.py",
+				"--figma-token",
+				"figd_5lY-VMqqzb7NqDtbDnkeJl-l4kXJaJbe0jQZVdaw"
 			],
 			"group": "build",
 			"isBackground": true,

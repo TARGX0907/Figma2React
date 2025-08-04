@@ -1,0 +1,232 @@
+/* ActionMenu Component Styles */
+.action-menu {
+  position: fixed;
+  bottom: var(--spacing-xl);
+  right: var(--spacing-xl);
+  z-index: 1000;
+}
+
+.action-menu__panel {
+  position: absolute;
+  bottom: 80px;
+  right: 0;
+  width: 381px;
+  background-color: var(--color-white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--elevation-3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.95);
+  transition: all var(--transition-standard);
+  transform-origin: bottom right;
+}
+
+.action-menu__panel--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.action-menu__content {
+  padding: var(--spacing-lg);
+}
+
+.action-menu__items {
+  margin-bottom: var(--spacing-lg);
+}
+
+.action-menu__skeleton-item {
+  margin-bottom: var(--spacing-sm);
+}
+
+.skeleton-line {
+  height: 12px;
+  background-color: var(--color-primary-light);
+  border-radius: 40px;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.skeleton-line--short {
+  width: 60%;
+}
+
+.skeleton-line--medium {
+  width: 80%;
+}
+
+@keyframes skeleton-loading {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.action-menu__action {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.action-menu__help-button {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: transparent;
+  border: none;
+  color: var(--color-primary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  border-radius: var(--border-radius);
+  transition: background-color var(--transition-fast);
+}
+
+.action-menu__help-button:hover {
+  background-color: var(--color-primary-light);
+}
+
+.action-menu__help-button:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.action-menu__help-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.action-menu__fab {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all var(--transition-standard);
+  box-shadow: var(--elevation-2);
+}
+
+.action-menu__fab:hover {
+  transform: scale(1.05);
+  box-shadow: var(--elevation-3);
+}
+
+.action-menu__fab:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.action-menu__fab:active {
+  transform: scale(0.95);
+}
+
+.action-menu__fab-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-menu__fab-background {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-white);
+  border-radius: 50%;
+}
+
+.action-menu__fab-gradient {
+  position: absolute;
+  inset: 0;
+  background: var(--color-primary);
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+.action-menu__fab-icon {
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  color: var(--color-white);
+  transition: transform var(--transition-fast);
+}
+
+.action-menu__fab-icon--close {
+  transform: rotate(180deg);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .action-menu {
+    bottom: var(--spacing-lg);
+    right: var(--spacing-lg);
+  }
+  
+  .action-menu__panel {
+    width: 300px;
+    bottom: 70px;
+  }
+  
+  .action-menu__fab {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  .action-menu {
+    bottom: var(--spacing-md);
+    right: var(--spacing-md);
+  }
+  
+  .action-menu__panel {
+    width: 280px;
+    right: -var(--spacing-md);
+    bottom: 65px;
+  }
+  
+  .action-menu__fab {
+    width: 52px;
+    height: 52px;
+  }
+  
+  .action-menu__fab-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Animation states */
+.action-menu--open .action-menu__fab {
+  box-shadow: var(--elevation-4);
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .action-menu__panel {
+    transition: opacity var(--transition-fast);
+    transform: none;
+  }
+  
+  .action-menu__panel--visible {
+    transform: none;
+  }
+  
+  .action-menu__fab-icon {
+    transition: none;
+  }
+  
+  .action-menu__fab-icon--close {
+    transform: none;
+  }
+  
+  .skeleton-line {
+    animation: none;
+  }
+}

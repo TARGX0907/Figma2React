@@ -1,0 +1,227 @@
+{
+  "components": [
+    {
+      "component_name": "Avatar",
+      "description": "User avatar component with initials and optional badge"
+    },
+    {
+      "component_name": "Chip",
+      "description": "Material Design chip component for tags/skills"
+    },
+    {
+      "component_name": "Card",
+      "description": "Material Design card container with header, content, and actions"
+    },
+    {
+      "component_name": "UserProfileCard",
+      "description": "Complete user profile card showing user info and skills"
+    },
+    {
+      "component_name": "ReviewHeader",
+      "description": "Header component with title and count badge"
+    },
+    {
+      "component_name": "LoadingSpinner",
+      "description": "Loading animation component with customizable sizes"
+    },
+    {
+      "component_name": "AppBar",
+      "description": "Top navigation bar with logo, title, and user actions"
+    },
+    {
+      "component_name": "ActionMenu",
+      "description": "Floating action menu with help functionality"
+    }
+  ],
+  "images": [
+    "loading-shapes.svg",
+    "normsafe-logo.svg",
+    "help-icon.svg",
+    "action-menu-bg.svg",
+    "floating-action-button.svg"
+  ],
+  "styles": [
+    {
+      "style_name": "variables.css",
+      "description": "CSS custom properties for design system tokens"
+    },
+    {
+      "style_name": "Avatar.css",
+      "description": "Styles for avatar component with different sizes and variants"
+    },
+    {
+      "style_name": "Chip.css",
+      "description": "Styles for chip component with hover states"
+    },
+    {
+      "style_name": "Card.css",
+      "description": "Material Design card styles with elevation and responsive layout"
+    },
+    {
+      "style_name": "UserProfileCard.css",
+      "description": "Styles for user profile card layout and typography"
+    },
+    {
+      "style_name": "ReviewHeader.css",
+      "description": "Styles for review header with primary color theme"
+    },
+    {
+      "style_name": "ReviewPage.css",
+      "description": "Page layout styles with responsive design"
+    },
+    {
+      "style_name": "LoadingSpinner.css",
+      "description": "Styles for loading animation with smooth transitions"
+    },
+    {
+      "style_name": "AppBar.css",
+      "description": "Top navigation styles with fixed positioning and responsive design"
+    },
+    {
+      "style_name": "ActionMenu.css",
+      "description": "Floating action menu styles with panel animations"
+    },
+    {
+      "style_name": "LoadingPage.css",
+      "description": "Loading page layout with background gradients and animations"
+    },
+    {
+      "style_name": "App.css",
+      "description": "Global styles, resets, and accessibility improvements"
+    }
+  ],
+  "frame": [
+    {
+      "NodeId": "2858:22830",
+      "frame_no": "0",
+      "frame_name": "Frame 427318312",
+      "description": "User profile review interface with card layout showing user information, skills, and review header",
+      "components": [
+        "Avatar",
+        "Chip",
+        "Card",
+        "UserProfileCard",
+        "ReviewHeader"
+      ],
+      "styles": [
+        "variables.css",
+        "Avatar.css",
+        "Chip.css",
+        "Card.css",
+        "UserProfileCard.css",
+        "ReviewHeader.css",
+        "ReviewPage.css"
+      ],
+      "images": [],
+      "pending": [
+        {
+          "description": "Add React Router for navigation",
+          "parameters": [
+            "ReviewPage",
+            "react-router-dom",
+            ""
+          ]
+        },
+        {
+          "description": "Implement state management for user data",
+          "parameters": [
+            "UserProfileCard",
+            "useState/Context",
+            ""
+          ]
+        },
+        {
+          "description": "Add loading states and error handling",
+          "parameters": [
+            "All Components",
+            "React Suspense",
+            ""
+          ]
+        },
+        {
+          "description": "Implement proper accessibility attributes",
+          "parameters": [
+            "All Components",
+            "ARIA labels",
+            ""
+          ]
+        },
+        {
+          "description": "Add unit tests for components",
+          "parameters": [
+            "All Components",
+            "Jest/React Testing Library",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "NodeId": "1103:14351",
+      "frame_no": "1",
+      "frame_name": "Loading Page",
+      "description": "Loading interface with animated spinner, app bar with NormSafe branding, and floating action menu",
+      "components": [
+        "LoadingSpinner",
+        "AppBar",
+        "ActionMenu"
+      ],
+      "styles": [
+        "LoadingSpinner.css",
+        "AppBar.css",
+        "ActionMenu.css",
+        "LoadingPage.css",
+        "App.css"
+      ],
+      "images": [
+        "loading-shapes.svg",
+        "normsafe-logo.svg",
+        "help-icon.svg",
+        "action-menu-bg.svg",
+        "floating-action-button.svg"
+      ],
+      "pending": [
+        {
+          "description": "Add loading progress indication",
+          "parameters": [
+            "LoadingSpinner",
+            "Progress API",
+            ""
+          ]
+        },
+        {
+          "description": "Implement help menu content",
+          "parameters": [
+            "ActionMenu",
+            "Help System",
+            ""
+          ]
+        },
+        {
+          "description": "Add authentication integration",
+          "parameters": [
+            "AppBar",
+            "Auth Provider",
+            ""
+          ]
+        },
+        {
+          "description": "Implement route transitions",
+          "parameters": [
+            "LoadingPage",
+            "react-router-dom",
+            ""
+          ]
+        },
+        {
+          "description": "Add error boundary for loading failures",
+          "parameters": [
+            "LoadingPage",
+            "Error Boundary",
+            ""
+          ]
+        }
+      ]
+    }
+  ]
+}

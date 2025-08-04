@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "component_name": "<ComponentName>",
+      "description": "<Brief purpose of the component>"
+    }
+  ],
+  "images": [
+    "<ImageFileName>"
+  ],
+  "styles": [
+    {
+      "style_name": "<StyleName>",
+      "description": "<Purpose or scope of the style>"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": "<PageNumber>",
+      "page_name": "<PageName>",
+      "description": "<Brief summary of the page layout and purpose>",
+      "components": [
+        "<ComponentName1>",
+        "<ComponentName2>"
+      ],
+      "styles": [
+        "<StyleName1>"
+      ],
+      "images": [
+        "<ImageFileName1>"
+      ],
+      "pending": [
+        {
+          "description": "<Pending task or interaction to be implemented>",
+          "parameters": ["<RelatedComponent>", "<LibraryOrTool>", "<OptionalNodeID>"]
+        }
+      ]
+    }
+  ],
+  "modules_to_install": ["<Module-1>", "<Module-2>"]
+}

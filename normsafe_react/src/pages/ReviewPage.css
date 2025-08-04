@@ -1,0 +1,50 @@
+.review-page {
+  min-height: 100vh;
+  background-color: var(--color-background-light);
+  padding: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family);
+}
+
+.review-page__container {
+  max-width: 400px;
+  width: 100%;
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  box-shadow: var(--elevation-1);
+}
+
+.review-page__content {
+  padding: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .review-page {
+    padding: var(--spacing-md);
+  }
+  
+  .review-page__container {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .review-page {
+    padding: var(--spacing-sm);
+  }
+  
+  .review-page__container {
+    border-radius: var(--border-radius-sm);
+  }
+}
+
+/* Ensure the layout adapts to larger screens */
+@media (min-width: 1200px) {
+  .review-page__container {
+    max-width: 420px;
+  }
+}

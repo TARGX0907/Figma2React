@@ -1,0 +1,209 @@
+{
+  "components": [
+    {
+      "component_name": "Ellipse",
+      "description": "Reusable ellipse component for circular UI elements like the logo"
+    }
+  ],
+  "images": [
+    "background_image.svg",
+    "menu_background_image.svg",
+    "home_background_image.svg",
+    "parking_map_image.svg",
+    "map_background.svg"
+  ],
+  "styles": [
+    {
+      "style_name": "LoginPage.css",
+      "description": "Styles for the login page including form elements and layout"
+    },
+    {
+      "style_name": "Ellipse.css",
+      "description": "Styles for the reusable Ellipse component"
+    },
+    {
+      "style_name": "App.css",
+      "description": "Global application styles"
+    },
+    {
+      "style_name": "MenuPage.css",
+      "description": "Styles for the menu navigation page"
+    },
+    {
+      "style_name": "HomePage.css",
+      "description": "Styles for the home page with parking map"
+    },
+    {
+      "style_name": "MapPage.css",
+      "description": "Styles for the Google Maps integration page"
+    }
+  ],
+  "pages": [
+    {
+      "NodeId": "2:7",
+      "page_no": "0",
+      "page_name": "LoginPage",
+      "description": "The login and signup page for the Parkaway app",
+      "components": [
+        "Ellipse"
+      ],
+      "styles": [
+        "LoginPage.css",
+        "Ellipse.css"
+      ],
+      "images": [
+        "background_image.svg"
+      ],
+      "pending": [
+        {
+          "description": "Add form validation for login inputs",
+          "parameters": [
+            "LoginPage",
+            "formik",
+            ""
+          ]
+        },
+        {
+          "description": "Implement actual login functionality",
+          "parameters": [
+            "LoginPage",
+            "auth-service",
+            ""
+          ]
+        },
+        {
+          "description": "Create a signup page that can be navigated to",
+          "parameters": [
+            "SignupPage",
+            "react-router-dom",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "NodeId": "34:267",
+      "page_no": "1",
+      "page_name": "MenuPage",
+      "description": "Navigation menu page for the Parkaway app",
+      "components": [],
+      "styles": [
+        "MenuPage.css"
+      ],
+      "images": [
+        "menu_background_image.svg"
+      ],
+      "pending": [
+        {
+          "description": "Implement profile page functionality",
+          "parameters": [
+            "ProfilePage",
+            "react-router-dom",
+            ""
+          ]
+        },
+        {
+          "description": "Implement settings page functionality",
+          "parameters": [
+            "SettingsPage",
+            "react-router-dom",
+            ""
+          ]
+        },
+        {
+          "description": "Implement notifications page functionality",
+          "parameters": [
+            "NotificationsPage",
+            "react-router-dom",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "NodeId": "2:14",
+      "page_no": "2",
+      "page_name": "HomePage",
+      "description": "Home page with parking map and booking option",
+      "components": [
+        "Ellipse"
+      ],
+      "styles": [
+        "HomePage.css",
+        "Ellipse.css"
+      ],
+      "images": [
+        "home_background_image.svg",
+        "parking_map_image.svg"
+      ],
+      "pending": [
+        {
+          "description": "Implement booking parking functionality",
+          "parameters": [
+            "BookingPage",
+            "react-router-dom",
+            "2:15"
+          ]
+        },
+        {
+          "description": "Integrate with real parking data API",
+          "parameters": [
+            "HomePage",
+            "axios",
+            ""
+          ]
+        },
+        {
+          "description": "Add interactive map functionality",
+          "parameters": [
+            "HomePage",
+            "google-maps-api",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "NodeId": "2:11",
+      "page_no": "4",
+      "page_name": "MapPage",
+      "description": "Google Maps integration page",
+      "components": [
+        "Ellipse"
+      ],
+      "styles": [
+        "MapPage.css",
+        "Ellipse.css"
+      ],
+      "images": [
+        "map_background.svg"
+      ],
+      "pending": [
+        {
+          "description": "Integrate with Google Maps API",
+          "parameters": [
+            "MapPage",
+            "google-maps-api",
+            ""
+          ]
+        },
+        {
+          "description": "Add location services functionality",
+          "parameters": [
+            "MapPage",
+            "geolocation-api",
+            ""
+          ]
+        },
+        {
+          "description": "Implement map navigation features",
+          "parameters": [
+            "MapPage",
+            "google-maps-directions",
+            ""
+          ]
+        }
+      ]
+    }
+  ]
+}

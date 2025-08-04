@@ -60,108 +60,7 @@ async def make_figma_request(endpoint: str, headers: Dict[str, str] = None, para
     except Exception as e:
         logger.error(f"Unexpected error in make_figma_request: {e}")
         return {"error": f"Unexpected error: {str(e)}"}
-        
-async def download_single_image(image_url: str, output_dir: str, node_id: str, 
-                                   image_format: str) -> Dict[str, Any]:
-    """Download a single image from URL"""
-    try:
-        if not image_url or image_url == "null":
-            return {"error": f"Invalid image URL for node {node_id}: {image_url}"}
-        
-        async with httpx.AsyncClient(timeout=30.0) as client:
-            response = await client.get(image_url)
-            response.raise_for_status()
-            
-            # Clean node_id for filename (replace : with -)
-            clean_node_id = node_id.replace(":", "-")
-            filename = f"{clean_node_id}.{image_format}"
-            file_path = Path(output_dir) / filename
-            
-            if len(response.content) == 0:
-                return {"error": f"Empty response for image {node_id}"}
-            
-            # Create directory if it doesn't exist
-            file_path.parent.mkdir(parents=True, exist_ok=True)
-            
-            with open(file_path, "wb") as f:
-                f.write(response.content)
-            
-            return {
-                "file_path": str(file_path),
-                "url": image_url,
-                "format": image_format,
-                "size_bytes": len(response.content)
-            }
-            
-    except Exception as e:
-        logger.error(f"Failed to download image {node_id}: {e}")
-        return {"error": f"Failed to download image: {str(e)}"}
-
-# Helper function that can be called internally without MCP wrapper
-async def _download_figma_images_internal(file_key: str, node_ids: List[str], 
-                                        output_dir: str = "images", image_format: str = "png", 
-                                        scale: float = 1.0) -> Dict[str, Any]:
-    """Internal helper for downloading images from Figma nodes"""
-    if not node_ids:
-        return {"error": "No node IDs provided"}
     
-    # Get Figma token
-    token = os.getenv('FIGMA_TOKEN')
-    if not token:
-        return {"error": "Figma token is required. Set FIGMA_TOKEN environment variable."}
-    
-    headers = {
-        "X-Figma-Token": token,
-        "Content-Type": "application/json"
-    }
-    
-    # Create output directory
-    try:
-        Path(output_dir).mkdir(parents=True, exist_ok=True)
-    except Exception as e:
-        return {"error": f"Failed to create output directory: {str(e)}"}
-    
-    params = {
-        "ids": ",".join(node_ids),
-        "format": image_format,
-        "scale": str(scale)
-    }
-    
-    try:
-        # Get image URLs
-        data = await make_figma_request(f"images/{file_key}", headers, params)
-        
-        if "error" in data:
-            return {"success": False, "error": data["error"]}
-        
-        if "err" in data and data["err"] is not None:
-            return {"success": False, "error": f"Figma API error: {data['err']}"}
-        
-        # Download images
-        downloaded_images = {}
-        failed_downloads = {}
-        
-        for node_id, image_url in data.get("images", {}).items():
-            if image_url:
-                image_data = await download_single_image(image_url, output_dir, node_id, image_format)
-                if "error" not in image_data:
-                    downloaded_images[node_id] = image_data
-                else:
-                    failed_downloads[node_id] = image_data["error"]
-        
-        return {
-            "success": True,
-            "downloaded_count": len(downloaded_images),
-            "failed_count": len(failed_downloads),
-            "images": downloaded_images,
-            "failed_images": failed_downloads,
-            "output_directory": output_dir
-        }
-        
-    except Exception as e:
-        logger.error(f"Image download failed: {e}")
-        return {"success": False, "error": f"Image download failed: {str(e)}"}
-
 @mcp.tool(description="Convert Figma file to JSON with customizable depth and vector path options")
 async def figma_to_json(
     figma_url: str,
@@ -235,25 +134,6 @@ async def figma_to_json(
     except Exception as e:
         logger.error(f"Conversion failed: {e}")
         return {"success": False, "error": f"Conversion failed: {str(e)}"}
-
-@mcp.tool(description="Download images from specific nodes as PNG/JPG/SVG")
-async def download_figma_images(file_key: str, node_ids: List[str], 
-                              output_dir: str = "images", image_format: str = "png", 
-                              scale: float = 1.0) -> Dict[str, Any]:
-    """
-    Download images from Figma nodes.
-    
-    Args:
-        file_key: Figma file key
-        node_ids: List of node IDs to download as images
-        output_dir: Output directory for images (default: "images")
-        image_format: Image format - png, jpg, or svg (default: "png")
-        scale: Image scale factor (default: 1.0)
-    
-    Returns: Dict with success status, counts, and image details
-    """
-    logger.info(f"Downloading images for file_key: {file_key}, nodes: {node_ids}")
-    return await _download_figma_images_internal(file_key, node_ids, output_dir, image_format, scale)
 
 @mcp.tool(description="Create a React app from a pre-bundled template")
 async def create_react_app(
@@ -430,7 +310,7 @@ async def get_figma_pages_count(
 @mcp.tool()
 async def get_figma_page_details(
     page_number: int = 0,
-    figma_json_file: str = "figma_data.json",
+    figma_json_file_path: str = "figma_data.json",
     react_app_dir: str = None
 ) -> Dict[str, Any]:
     """
@@ -439,21 +319,21 @@ async def get_figma_page_details(
     Call write_figma_page after generating react code for a specific page.
     Args:
         page_number: Page index (0-based). Must be incremental starting from 0.
-        figma_json_file: Path to the downloaded Figma JSON file (default: "figma_data.json")
+        figma_json_file_path: Path to the downloaded Figma JSON file (default: "figma_data.json")
         react_app_dir: Path to React app directory for image storage (optional)
 
     Returns:
         {success: bool, page_data: dict, components_generated: int, output_file: str}
     """
     try:
-        logger.info(f"Processing page {page_number} from {figma_json_file}")
+        logger.info(f"Processing page {page_number} from {figma_json_file_path}")
 
         # Check if JSON file exists
-        json_path = Path(figma_json_file)
+        json_path = Path(figma_json_file_path)
         if not json_path.exists():
             return {
                 "success": False,
-                "error": f"Figma JSON file not found: {figma_json_file}. Please run figma_to_json first."
+                "error": f"Figma JSON file not found: {figma_json_file_path}. Please run figma_to_json first."
             }
 
         # Load JSON data
@@ -489,52 +369,82 @@ async def get_figma_page_details(
         if react_app_dir:
             image_dir = Path(react_app_dir) / "src" / "images" / f"page_{page_number}"
             image_dir.mkdir(parents=True, exist_ok=True)
-
-        # --- Batch collect all image node IDs ---
-        image_nodes = []
-        def collect_image_nodes(node):
-            if not isinstance(node, dict):
-                return
-            # Collect nodes with any fill of type IMAGE
-            fills = node.get("fills", [])
-            if any(f.get("type") == "IMAGE" for f in fills) and node.get("id"):
-                image_nodes.append(node)
-            for child in node.get("children", []):
-                collect_image_nodes(child)
-
-        collect_image_nodes(page_data)
-
-        # --- Download all images in batch ---
-        file_key = file_data.get("fileKey") or file_data.get("key")
-        image_id_list = [n["id"] for n in image_nodes]
-        image_url_map = {}
-        if file_key and image_id_list and image_dir:
+        
+        async def download_figma_images(file_key: str, node_ids: List[str], 
+                                    output_dir: str = "images", image_format: str = "png", 
+                                    scale: float = 1.0) -> Dict[str, Any]:
+            """Download images from Figma nodes"""
+            if not node_ids:
+                return {"error": "No node IDs provided"}
+            
+            # Create output directory
+            Path(output_dir).mkdir(parents=True, exist_ok=True)
+            
+            params = {
+                "ids": ",".join(node_ids),
+                "format": image_format,
+                "scale": str(scale)
+            }
+            
             try:
-                # Get image URLs from Figma API
-                url_data = await make_figma_request(
-                    f"images/{file_key}",
-                    headers={"X-Figma-Token": os.getenv('FIGMA_TOKEN')},
-                    params={"ids": ",".join(image_id_list), "scale": 1, "format": "png"}
-                )
-                image_url_map = url_data.get("images", {})
+                # Get image URLs
+                data = await self.make_figma_request(f"images/{file_key}", params)
+                
+                if "error" in data:
+                    return data
+                
+                if "err" in data and data["err"] is not None:
+                    return {"error": f"Figma API error: {data['err']}"}
+                
+                # Download images
+                downloaded_images = {}
+                for node_id, image_url in data.get("images", {}).items():
+                    if image_url:
+                        image_data = await self.download_single_image(image_url, output_dir, node_id, image_format)
+                        if "error" not in image_data:
+                            downloaded_images[node_id] = image_data
+                
+                return {
+                    "success": True,
+                    "downloaded_count": len(downloaded_images),
+                    "images": downloaded_images,
+                    "output_directory": output_dir
+                }
+                
             except Exception as e:
-                logger.error(f"Failed to get image URLs: {e}")
-                image_url_map = {}
+                return {"error": f"Image download failed: {str(e)}"}
 
-        logger.info(f"Found {len(image_nodes)} image nodes to process on page {page_number}")
-
-        # --- Download each image and update node ---
-        for node in image_nodes:
-            node_id = node["id"]
-            image_url = image_url_map.get(node_id)
-            if image_url:
-                image_data = await download_single_image(image_url, str(image_dir), node_id, "png")
-                if image_data and "file_path" in image_data:
-                    node["image_url"] = image_data["file_path"]
-                else:
-                    node["image_url"] = None
-            else:
-                node["image_url"] = None
+        async def download_single_image(self, image_url: str, output_dir: str, node_id: str, 
+                                    image_format: str) -> Dict[str, Any]:
+            """Download a single image from URL"""
+            try:
+                if not image_url or image_url == "null":
+                    return {"error": f"Invalid image URL for node {node_id}: {image_url}"}
+                
+                async with httpx.AsyncClient(timeout=30.0) as client:
+                    response = await client.get(image_url)
+                    response.raise_for_status()
+                    
+                    # Clean node_id for filename (replace : with -)
+                    clean_node_id = node_id.replace(":", "-")
+                    filename = f"{clean_node_id}.{image_format}"
+                    file_path = Path(output_dir) / filename
+                    
+                    if len(response.content) == 0:
+                        return {"error": f"Empty response for image {node_id}"}
+                    
+                    with open(file_path, "wb") as f:
+                        f.write(response.content)
+                    
+                    return {
+                        "file_path": str(file_path),
+                        "url": image_url,
+                        "format": image_format,
+                        "size_bytes": len(response.content)
+                    }
+                    
+            except Exception as e:
+                return {"error": f"Failed to download image: {str(e)}"}
 
         # --- Recursively update components and styles ---
         def traverse_and_update(node):
@@ -699,6 +609,10 @@ def include_figma_pages_in_app(react_app_dir: str = None, app_js_path: str = Non
     except Exception as e:
         return {"success": False, "error": str(e)}
     
+# @mcp.prompt()
+# async def prompt_for_figma_url() -> str:
+#     """"""
+    
 # Main execution
 if __name__ == "__main__":
     try:
@@ -707,3 +621,4 @@ if __name__ == "__main__":
     except Exception as e:
         logger.error(f"Server startup failed: {e}")
         sys.exit(1)
+

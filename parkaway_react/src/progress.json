@@ -1,0 +1,27 @@
+{
+  "components": [
+    { "component_name": "Ellipse", "description": "Reusable ellipse component for circular UI elements like the logo" }
+  ],
+  "images": ["background_image.svg"],
+  "styles": [
+    { "style_name": "LoginPage.css", "description": "Styles for the login page including form elements and layout" },
+    { "style_name": "Ellipse.css", "description": "Styles for the reusable Ellipse component" },
+    { "style_name": "App.css", "description": "Global application styles" }
+  ],
+  "pages": [
+    {
+      "NodeId": "2:7",
+      "page_no": "0",
+      "page_name": "LoginPage",
+      "description": "The login and signup page for the Parkaway app",
+      "components": ["Ellipse"],
+      "styles": ["LoginPage.css", "Ellipse.css"],
+      "images": ["background_image.svg"],
+      "pending": [
+        { "description": "Add form validation for login inputs", "parameters": ["LoginPage", "formik", ""] },
+        { "description": "Implement actual login functionality", "parameters": ["LoginPage", "auth-service", ""] },
+        { "description": "Create a signup page that can be navigated to", "parameters": ["SignupPage", "react-router-dom", ""] }
+      ]
+    }
+  ]
+}

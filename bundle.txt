@@ -1,0 +1,980 @@
+Here is the React application generated from the provided Figma frame:
+
+// File: src/pages/IPhone14_3/IPhone14_3.jsx
+import React from 'react';
+import Header from '../../components/Header/Header';
+import MainSection from '../../components/MainSection/MainSection';
+import Footer from '../../components/Footer/Footer';
+import Group4 from '../../components/Group4/Group4';
+import SIGNUP from '../../components/SIGNUP/SIGNUP';
+import OR from '../../components/OR/OR';
+import LOGIN from '../../components/LOGIN/LOGIN';
+import Username from '../../components/Username/Username';
+import Password from '../../components/Password/Password';
+import Ellipse1 from '../../components/Ellipse1/Ellipse1';
+import PARKAWAY from '../../components/PARKAWAY/PARKAWAY';
+import SystemBar from '../../components/SystemBar/SystemBar';
+import CheckboxOff from '../../components/CheckboxOff/CheckboxOff';
+import BackButton from '../../components/BackButton/BackButton';
+import ImageOverlay from '../../components/ImageOverlay/ImageOverlay';
+
+const IPhone14_3 = () => {
+  return (
+    <div>
+      <Header />
+      <MainSection />
+      <Footer />
+      <Group4 />
+      <SIGNUP />
+      <OR />
+      <LOGIN />
+      <Username />
+      <Password />
+      <Ellipse1 />
+      <PARKAWAY />
+      <SystemBar />
+      <CheckboxOff />
+      <BackButton />
+      <ImageOverlay />
+    </div>
+  );
+};
+
+export default IPhone14_3;
+
+// File: src/components/Header/Header.jsx
+import React from 'react';
+
+const Header = () => {
+  return (
+    <header>
+      {/* No content for this component */}
+    </header>
+  );
+};
+
+export default Header;
+
+// File: src/components/MainSection/MainSection.jsx
+import React from 'react';
+
+const MainSection = () => {
+  return (
+    <main>
+      {/* No content for this component */}
+    </main>
+  );
+};
+
+export default MainSection;
+
+// File: src/components/Footer/Footer.jsx
+import React from 'react';
+
+const Footer = () => {
+  return (
+    <footer>
+      {/* No content for this component */}
+    </footer>
+  );
+};
+
+export default Footer;
+
+// File: src/components/Group4/Group4.jsx
+import React from 'react';
+import Rectangle1 from '../Rectangle1/Rectangle1';
+
+const Group4 = () => {
+  return (
+    <div>
+      <Rectangle1 />
+    </div>
+  );
+};
+
+export default Group4;
+
+// File: src/components/Rectangle1/Rectangle1.jsx
+import React from 'react';
+
+const Rectangle1 = () => {
+  return (
+    <div style={{ backgroundColor: 'rgba(217, 217, 217, 1)', width: 390, height: 42 }} />
+  );
+};
+
+export default Rectangle1;
+
+// File: src/components/SIGNUP/SIGNUP.jsx
+import React from 'react';
+
+const SIGNUP = () => {
+  return (
+    <div style={{ position: 'absolute', top: -78, left: -774, width: 262, height: 57 }}>
+      <h1 style={{ fontSize: 30, fontFamily: 'IM FELL DW Pica SC', textAlign: 'center' }}>SIGN UP</h1>
+    </div>
+  );
+};
+
+export default SIGNUP;
+
+// File: src/components/OR/OR.jsx
+import React from 'react';
+
+const OR = () => {
+  return (
+    <div style={{ position: 'absolute', top: -3, left: -673, width: 60, height: 38 }}>
+      <p style={{ fontSize: 30, fontFamily: 'IM FELL DW Pica SC', textAlign: 'center' }}>OR</p>
+    </div>
+  );
+};
+
+export default OR;
+
+// File: src/components/LOGIN/LOGIN.jsx
+import React from 'react';
+
+const LOGIN = () => {
+  return (
+    <div style={{ position: 'absolute', top: 69, left: -712, width: 138, height: 55 }}>
+      <p style={{ fontSize: 30, fontFamily: 'IM FELL DW Pica SC', textAlign: 'center' }}>LOGIN</p>
+    </div>
+  );
+};
+
+export default LOGIN;
+
+// File: src/components/Username/Username.jsx
+import React from 'react';
+
+const Username = () => {
+  return (
+    <div style={{ position: 'absolute', top: 170, left: -832, width: 371, height: 40 }}>
+      <p style={{ fontSize: 25, fontFamily: 'IM FELL DW Pica SC', textAlign: 'center' }}>USERNAME : _________________</p>
+    </div>
+  );
+};
+
+export default Username;
+
+// File: src/components/Password/Password.jsx
+import React from 'react';
+
+const Password = () => {
+  return (
+    <div style={{ position: 'absolute', top: 265, left: -828, width: 361, height: 41 }}>
+      <p style={{ fontSize: 25, fontFamily: 'IM FELL DW Pica SC', textAlign: 'center' }}>PASSWORD : __________________</p>
+    </div>
+  );
+};
+
+export default Password;
+
+// File: src/components/Ellipse1/Ellipse1.jsx
+import React from 'react';
+
+const Ellipse1 = () => {
+  return (
+    <div style={{ position: 'absolute', top: -346, left: -799, width: 303, height: 127, backgroundColor: 'rgba(102, 208, 253, 1)' }} />
+  );
+};
+
+export default Ellipse1;
+
+// File: src/components/PARKAWAY/PARKAWAY.jsx
+import React from 'react';
+
+const PARKAWAY = () => {
+  return (
+    <div style={{ position: 'absolute', top: -301, left: -791, width: 287, height: 36 }}>
+      <h1 style={{ fontSize: 40, fontFamily: 'IM FELL DW Pica SC', textAlign: 'center' }}>PARKAWAY</h1>
+    </div>
+  );
+};
+
+export default PARKAWAY;
+
+// File: src/components/SystemBar/SystemBar.jsx
+import React from 'react';
+import BorderBottom from '../BorderBottom/BorderBottom';
+import Triangle from '../Triangle/Triangle';
+import Square from '../Square/Square';
+import Circle from '../Circle/Circle';
+import Wired from '../Wired/Wired';
+
+const SystemBar = () => {
+  return (
+    <div style={{ position: 'absolute', top: -454, left: -838, width: 390, height: 24, backgroundColor: 'rgba(2, 2, 2, 1)' }}>
+      <BorderBottom />
+      <Triangle />
+      <Square />
+      <Circle />
+      <Wired />
+    </div>
+  );
+};
+
+export default SystemBar;
+
+// File: src/components/BorderBottom/BorderBottom.jsx
+import React from 'react';
+
+const BorderBottom = () => {
+  return (
+    <div style={{ position: 'absolute', top: -431, left: -838, width: 390, height: 1, backgroundColor: 'rgba(244, 244, 244, 1)' }} />
+  );
+};
+
+export default BorderBottom;
+
+// File: src/components/Triangle/Triangle.jsx
+import React from 'react';
+
+const Triangle = () => {
+  return (
+    <div style={{ position: 'absolute', top: -447, left: -468, width: 12, height: 10, border: '1px solid rgba(250, 250, 250, 1)', borderRadius: '0.5px' }} />
+  );
+};
+
+export default Triangle;
+
+// File: src/components/Square/Square.jsx
+import React from 'react';
+
+const Square = () => {
+  return (
+    <div style={{ position: 'absolute', top: -447, left: -502, width: 10, height: 10, border: '1px solid rgba(250, 250, 250, 1)', borderRadius: '0.5px' }} />
+  );
+};
+
+export default Square;
+
+// File: src/components/Circle/Circle.jsx
+import React from 'react';
+
+const Circle = () => {
+  return (
+    <div style={{ position: 'absolute', top: -447, left: -484, width: 10, height: 10, border: '1px solid rgba(250, 250, 250, 1)', borderRadius: '50%' }} />
+  );
+};
+
+export default Circle;
+
+// File: src/components/Wired/Wired.jsx
+import React from 'react';
+
+const Wired = () => {
+  return (
+    <div style={{ position: 'absolute', top: -451, left: -832, width: 27, height: 19, color: 'rgba(2, 2, 2, 1)', fontFamily: 'Kalam', fontSize: 12 }}>
+      <p>wired</p>
+    </div>
+  );
+};
+
+export default Wired;
+
+// File: src/components/CheckboxOff/CheckboxOff.jsx
+import React from 'react';
+
+const CheckboxOff = () => {
+  return (
+    <div style={{ position: 'absolute', top: 357, left: -756, width: 24, height: 24, border: '2px solid rgba(0, 0, 0, 1)' }} />
+  );
+};
+
+export default CheckboxOff;
+
+// File: src/components/BackButton/BackButton.jsx
+import React from 'react';
+
+const BackButton = () => {
+  return (
+    <div style={{ position: 'absolute', top: -415, left: -504, width: 40, height: 40 }}>
+      <img src="/images/image 5.svg" alt="Back Button" style={{ width: '100%', height: '100%' }} />
+    </div>
+  );
+};
+
+export default BackButton;
+
+// File: src/components/ImageOverlay/ImageOverlay.jsx
+import React from 'react';
+
+const ImageOverlay = () => {
+  return (
+    <div style={{ position: 'absolute', top: -451, left: -838, width: 390.0000305175781, height: 841, opacity: 0.5 }}>
+      <img src="/images/image 5.svg" alt="Image Overlay" style={{ width: '100%', height: '100%', mixBlendMode: 'hard-light' }} />
+    </div>
+  );
+};
+
+export default ImageOverlay;Here's the output of the React components generated from the provided Figma page JSON:
+
+// File: src/pages/IPhone14_12/IPhone14_12.jsx
+import React from 'react';
+import SystemBar from '../../components/SystemBar/SystemBar';
+import Image2 from '../../components/Image2/Image2';
+import Group4 from '../../components/Group4/Group4';
+import Home from '../../components/Home/Home';
+import Profile from '../../components/Profile/Profile';
+import Settings from '../../components/Settings/Settings';
+import Notifications from '../../components/Notifications/Notifications';
+import BackButton from '../../components/BackButton/BackButton';
+import Image10 from '../../components/Image10/Image10';
+
+const IPhone14_12 = () => {
+  return (
+    <div>
+      <SystemBar />
+      <Image2 />
+      <Group4 />
+      <Home />
+      <Profile />
+      <Settings />
+      <Notifications />
+      <BackButton />
+      <Image10 />
+    </div>
+  );
+};
+
+export default IPhone14_12;
+
+// File: src/components/SystemBar/SystemBar.jsx
+import React from 'react';
+
+const SystemBar = () => {
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 462,
+        left: 1062,
+        width: 390,
+        height: 24,
+        backgroundColor: 'rgba(2, 2, 2, 1)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+        paddingRight: 12,
+      }}
+    >
+      <div
+        style={{
+          width: 12,
+          height: 10,
+          backgroundColor: 'rgba(245, 245, 245, 1)',
+          borderRadius: 0.5,
+          marginRight: 14,
+        }}
+      />
+      <div
+        style={{
+          width: 10,
+          height: 10,
+          backgroundColor: 'rgba(245, 245, 245, 1)',
+          borderRadius: 0.5,
+          marginRight: 14,
+        }}
+      />
+      <div
+        style={{
+          width: 10,
+          height: 10,
+          borderRadius: 5,
+          borderWidth: 1,
+          borderColor: 'rgba(245, 245, 245, 1)',
+          marginRight: 14,
+        }}
+      />
+      <div
+        style={{
+          color: 'rgba(2, 2, 2, 1)',
+          fontFamily: 'Kalam',
+          fontSize: 12,
+          fontWeight: 400,
+          lineHeight: '19.128px',
+        }}
+      >
+        wired
+      </div>
+    </div>
+  );
+};
+
+export default SystemBar;
+
+// File: src/components/Image2/Image2.jsx
+import React from 'react';
+import image2 from '../../public/images/image 2.svg';
+
+const Image2 = () => {
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 486,
+        left: 1062,
+        width: 390,
+        height: 820,
+        backgroundImage: `url(${image2})`,
+        backgroundSize: 'cover',
+        filter: 'brightness(89%)',
+      }}
+    />
+  );
+};
+
+export default Image2;
+
+// File: src/components/Group4/Group4.jsx
+import React from 'react';
+
+const Group4 = () => {
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 1265,
+        left: 1062,
+        width: 390,
+        height: 42,
+        backgroundColor: 'rgba(217, 217, 217, 1)',
+      }}
+    />
+  );
+};
+
+export default Group4;
+
+// File: src/components/Home/Home.jsx
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+
+const Home = () => {
+  const navigate = useNavigate();
+
+  const handleHomeClick = () => {
+    navigate('/');
+  };
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 665,
+        left: 1147,
+        width: 156,
+        height: 57,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        cursor: 'pointer',
+      }}
+      onClick={handleHomeClick}
+    >
+      <div
+        style={{
+          fontFamily: 'Kalam',
+          fontSize: 34,
+          fontWeight: 400,
+          lineHeight: '54.196px',
+          color: 'rgba(0, 0, 0, 1)',
+        }}
+      >
+        HOME
+      </div>
+    </div>
+  );
+};
+
+export default Home;
+
+// File: src/components/Profile/Profile.jsx
+import React from 'react';
+
+const Profile = () => {
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 778,
+        left: 1154,
+        width: 172,
+        height: 65,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+    >
+      <div
+        style={{
+          fontFamily: 'Kalam',
+          fontSize: 34,
+          fontWeight: 400,
+          lineHeight: '54.196px',
+          color: 'rgba(0, 0, 0, 1)',
+        }}
+      >
+        PROFILE
+      </div>
+    </div>
+  );
+};
+
+export default Profile;
+
+// File: src/components/Settings/Settings.jsx
+import React from 'react';
+
+const Settings = () => {
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 896,
+        left: 1160,
+        width: 175,
+        height: 53,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+    >
+      <div
+        style={{
+          fontFamily: 'Kalam',
+          fontSize: 34,
+          fontWeight: 400,
+          lineHeight: '54.196px',
+          color: 'rgba(0, 0, 0, 1)',
+        }}
+      >
+        SETTINGS
+      </div>
+    </div>
+  );
+};
+
+export default Settings;
+
+// File: src/components/Notifications/Notifications.jsx
+import React from 'react';
+
+const Notifications = () => {
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 1010,
+        left: 1164,
+        width: 250,
+        height: 35,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+    >
+      <div
+        style={{
+          fontFamily: 'Kalam',
+          fontSize: 34,
+          fontWeight: 400,
+          lineHeight: '54.196px',
+          color: 'rgba(0, 0, 0, 1)',
+        }}
+      >
+        NOTIFICATIONS
+      </div>
+    </div>
+  );
+};
+
+export default Notifications;
+
+// File: src/components/BackButton/BackButton.jsx
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+
+const BackButton = () => {
+  const navigate = useNavigate();
+
+  const handleBackClick = () => {
+    navigate(-1);
+  };
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 563,
+        left: 1148,
+        width: 147,
+        height: 43,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        cursor: 'pointer',
+      }}
+      onClick={handleBackClick}
+    >
+      <div
+        style={{
+          fontFamily: 'Kalam',
+          fontSize: 34,
+          fontWeight: 400,
+          lineHeight: '54.196px',
+          color: 'rgba(0, 0, 0, 1)',
+        }}
+      >
+        BACK
+      </div>
+    </div>
+  );
+};
+
+export default BackButton;
+
+// File: src/components/Image10/Image10.jsx
+import React from 'react';
+import image10 from '../../public/images/image 10.svg';
+
+const Image10 = () => {
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 465,
+        left: 1062,
+        width: 390,
+        height: 841,
+        backgroundImage: `url(${image10})`,
+        backgroundSize: 'cover',
+        opacity: 0.5,
+        boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
+      }}
+    />
+  );
+};
+
+export default Image10;Here's the corresponding React application generated from the provided Figma frame:
+
+// File: src/pages/IPhone14_7/IPhone14_7.jsx
+import React from 'react';
+import Header from '../../components/Header/Header';
+import MainSection from '../../components/MainSection/MainSection';
+import Footer from '../../components/Footer/Footer';
+import BackButton from '../../components/BackButton/BackButton';
+import HomeButton from '../../components/HomeButton/HomeButton';
+import Image6 from '../../components/Image6/Image6';
+import Image4 from '../../components/Image4/Image4';
+
+const IPhone14_7 = () => {
+  return (
+    <div>
+      <Header />
+      <MainSection />
+      <Footer />
+      <BackButton />
+      <HomeButton />
+      <Image6 />
+      <Image4 />
+    </div>
+  );
+};
+
+export default IPhone14_7;
+
+// File: src/components/Header/Header.jsx
+import React from 'react';
+
+const Header = () => {
+  return (
+    <header>
+      <div style={{ width: 303, height: 127, backgroundColor: 'rgba(64, 131, 159, 1)', position: 'absolute', top: 577, left: -795 }} />
+      <div style={{ width: 287, height: 36, color: 'rgba(0, 0, 0, 1)', fontFamily: 'IM FELL DW Pica SC', fontSize: 40, textAlign: 'center', position: 'absolute', top: 622, right: -787 }}>PARKAWAY</div>
+    </header>
+  );
+};
+
+export default Header;
+
+// File: src/components/MainSection/MainSection.jsx
+import React from 'react';
+
+const MainSection = () => {
+  return (
+    <main>
+      <div style={{ width: 254, height: 74, color: 'rgba(0, 0, 0, 1)', fontFamily: 'IM FELL DW Pica SC', fontSize: 30, textAlign: 'center', position: 'absolute', top: 1047, left: -721 }} onClick={() => window.location.href = '#'}>BOOK THE PARKING SPOT</div>
+    </main>
+  );
+};
+
+export default MainSection;
+
+// File: src/components/Footer/Footer.jsx
+import React from 'react';
+
+const Footer = () => {
+  return (
+    <footer>
+      <div style={{ width: 390, height: 1, backgroundColor: 'rgba(244, 244, 244, 1)', position: 'absolute', bottom: 485, left: -838 }} />
+      <div style={{ width: 12, height: 10, borderColor: 'rgba(250, 250, 250, 1)', borderWidth: 1, borderStyle: 'solid', position: 'absolute', verticalAlign: 'middle', right: -468 }} />
+      <div style={{ width: 10, height: 10, borderColor: 'rgba(250, 250, 250, 1)', borderWidth: 1, borderStyle: 'solid', position: 'absolute', verticalAlign: 'middle', right: -502 }} />
+      <div style={{ width: 10, height: 10, borderColor: 'rgba(250, 250, 250, 1)', borderStyle: 'solid', position: 'absolute', verticalAlign: 'middle', right: -484 }} />
+      <div style={{ width: 27, height: 19, color: 'rgba(2, 2, 2, 1)', fontFamily: 'Kalam', fontSize: 12, textAlign: 'center', position: 'absolute', top: 465, left: -832 }}>wired</div>
+    </footer>
+  );
+};
+
+export default Footer;
+
+// File: src/components/BackButton/BackButton.jsx
+import React from 'react';
+
+const BackButton = () => {
+  return (
+    <div style={{ width: 50, height: 50, position: 'absolute', top: 1259, left: -560 }} onClick={() => window.location.href = '#'}>
+      <div style={{ width: 30, height: 20, backgroundColor: 'rgba(2, 2, 2, 1)', position: 'absolute' }} />
+    </div>
+  );
+};
+
+export default BackButton;
+
+// File: src/components/HomeButton/HomeButton.jsx
+import React from 'react';
+
+const HomeButton = () => {
+  return (
+    <div style={{ width: 40, height: 40, position: 'absolute', top: 500, left: -824 }} onClick={() => window.location.href = '#'}>
+      <div style={{ width: 30, height: 18, backgroundColor: 'rgba(0, 0, 0, 1)', position: 'absolute' }} />
+      <div style={{ width: 40, height: 20, backgroundColor: 'rgba(0, 0, 0, 1)', position: 'absolute' }} />
+      <div style={{ width: 7.5, height: 7.5, backgroundColor: 'rgba(0, 0, 0, 1)', position: 'absolute', top: 505, left: -798.17 }} />
+    </div>
+  );
+};
+
+export default HomeButton;
+
+// File: src/components/Image6/Image6.jsx
+import React from 'react';
+import image6 from '../../public/images/image 6.svg';
+
+const Image6 = () => {
+  return (
+    <div style={{ width: 390.0000305175781, height: 841, position: 'absolute', top: 465, left: -838, opacity: 0.5 }}>
+      <img src={image6} alt="image 6" style={{ width: '100%', height: '100%', objectFit: 'fill' }} />
+    </div>
+  );
+};
+
+export default Image6;
+
+// File: src/components/Image4/Image4.jsx
+import React from 'react';
+import image4 from '../../public/images/image 4.svg';
+
+const Image4 = () => {
+  return (
+    <div style={{ width: 344, height: 202, position: 'absolute', top: 784, left: -815 }}>
+      <img src={image4} alt="image 4" style={{ width: '100%', height: '100%', objectFit: 'fill' }} />
+    </div>
+  );
+};
+
+export default Image4;
+
+The generated React application consists of the following components:
+
+1. `IPhone14_7`: The main page component that renders all the child components.
+2. `Header`: Displays the "PARKAWAY" text.
+3. `MainSection`: Displays the "BOOK THE PARKING SPOT" button.
+4. `Footer`: Displays the system-bar UI elements.
+5. `BackButton`: Displays the back button.
+6. `HomeButton`: Displays the home button.
+7. `Image6`: Displays the image with the ID "image 6".
+8. `Image4`: Displays the image with the ID "image 4".
+
+Each component is responsible for rendering its corresponding Figma node(s) and applying the necessary styles using inline CSS. The file paths and component names are derived from the Figma frame hierarchy and node names.
+
+The interactions, such as button clicks and navigations, are implemented using JavaScript functionality (e.g., `window.location.href`). You can further enhance the interactivity by integrating with a routing library or handling the navigation programmatically.Here's the React application generated from the provided Figma frame JSON:
+
+```jsx
+// File: src/pages/IPhone1411/IPhone1411.jsx
+import React from 'react';
+import Header from '../../components/Header/Header';
+import MainSection from '../../components/MainSection/MainSection';
+import Footer from '../../components/Footer/Footer';
+import Group4 from '../../components/Group4/Group4';
+import Frame185038home from '../../components/Frame185038home/Frame185038home';
+import FrameGenericSystem from '../../components/FrameGenericSystem/FrameGenericSystem';
+import Frame from '../../components/Frame/Frame';
+import FrameImage9 from '../../components/FrameImage9/FrameImage9';
+import FrameImage4 from '../../components/FrameImage4/FrameImage4';
+
+const IPhone1411 = () => {
+  return (
+    <div>
+      <FrameGenericSystem />
+      <Header />
+      <MainSection />
+      <Footer />
+      <Group4 />
+      <Frame185038home />
+      <Frame />
+      <FrameImage9 />
+      <FrameImage4 />
+    </div>
+  );
+};
+
+export default IPhone1411;
+
+// File: src/components/Header/Header.jsx
+import React from 'react';
+
+const Header = () => {
+  return (
+    <header>
+      <h1 style={{ fontSize: 40, fontFamily: 'IM FELL DW Pica SC', fontWeight: 400, textAlign: 'center' }}>PARKAWAY</h1>
+    </header>
+  );
+};
+
+export default Header;
+
+// File: src/components/MainSection/MainSection.jsx
+import React from 'react';
+
+const MainSection = () => {
+  return (
+    <main>
+      <h2 style={{ fontSize: 30, fontFamily: 'IM FELL DW Pica SC', fontWeight: 400, textAlign: 'center' }}>BOOK THE PARKING SPOT</h2>
+    </main>
+  );
+};
+
+export default MainSection;
+
+// File: src/components/Footer/Footer.jsx
+import React from 'react';
+
+const Footer = () => {
+  return (
+    <footer></footer>
+  );
+};
+
+export default Footer;
+
+// File: src/components/Group4/Group4.jsx
+import React from 'react';
+
+const Group4 = () => {
+  return (
+    <div>
+      <img src="/images/image 9.svg" alt="image 9" style={{ width: '100%', height: '100%', opacity: 0.5, mixBlendMode: 'hard-light' }} />
+    </div>
+  );
+};
+
+export default Group4;
+
+// File: src/components/Frame185038home/Frame185038home.jsx
+import React from 'react';
+
+const Frame185038home = () => {
+  return (
+    <div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: 40, height: 40 }}>
+        <div style={{ width: 30, height: 18, backgroundColor: 'black' }} />
+        <div style={{ width: 40, height: 20, backgroundColor: 'black' }} />
+        <div style={{ width: 7.5, height: 7.5, backgroundColor: 'black', borderRadius: '50%' }} />
+      </div>
+    </div>
+  );
+};
+
+export default Frame185038home;
+
+// File: src/components/FrameGenericSystem/FrameGenericSystem.jsx
+import React from 'react';
+
+const FrameGenericSystem = () => {
+  return (
+    <div style={{ position: 'relative', width: 390, height: 24, backgroundColor: 'rgb(24, 24, 24)' }}>
+      <div style={{ position: 'absolute', left: 0, bottom: 0, width: '100%', height: 1, backgroundColor: 'rgb(245, 245, 245)' }} />
+      <div style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', display: 'flex', alignItems: 'center' }}>
+        <div style={{ width: 12, height: 10, marginRight: 10, borderRight: '1px solid rgb(250, 250, 250)' }} />
+        <div style={{ width: 10, height: 10, marginRight: 10, borderRight: '1px solid rgb(250, 250, 250)' }} />
+        <div style={{ width: 10, height: 10, borderRadius: '50%', borderRight: '1px solid rgb(250, 250, 250)' }} />
+      </div>
+      <div style={{ position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)', color: 'rgb(2, 2, 2)', fontSize: 12, fontFamily: 'Kalam, Regular' }}>wired</div>
+    </div>
+  );
+};
+
+export default FrameGenericSystem;
+
+// File: src/components/Frame/Frame.jsx
+import React from 'react';
+
+const Frame = () => {
+  return (
+    <div style={{ position: 'relative', width: 24, height: 24 }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, width: 18, height: 12, backgroundColor: 'rgb(2, 2, 2)' }} />
+    </div>
+  );
+};
+
+export default Frame;
+
+// File: src/components/FrameImage9/FrameImage9.jsx
+import React from 'react';
+import image9 from '../../public/images/image 9.svg';
+
+const FrameImage9 = () => {
+  return (
+    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+      <img src={image9} alt="image 9" style={{ width: '100%', height: '100%', opacity: 0.5, mixBlendMode: 'hard-light' }} />
+    </div>
+  );
+};
+
+export default FrameImage9;
+
+// File: src/components/FrameImage4/FrameImage4.jsx
+import React from 'react';
+import image4 from '../../public/images/image 4.svg';
+
+const FrameImage4 = () => {
+  return (
+    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+      <img src={image4} alt="image 4" style={{ width: '100%', height: '100%' }} />
+    </div>
+  );
+};
+
+export default FrameImage4;
+```
+
+The generated React application consists of the following components:
+
+1. `IPhone1411`: The main page component that renders all the child components.
+2. `Header`: Displays the "PARKAWAY" text.
+3. `MainSection`: Displays the "BOOK THE PARKING SPOT" text.
+4. `Footer`: An empty footer component.
+5. `Group4`: Renders the `image 9` image with the specified styles.
+6. `Frame185038home`: Renders the home icon.
+7. `FrameGenericSystem`: Renders the system bar at the top of the page.
+8. `Frame`: Renders a simple vector icon.
+9. `FrameImage9`: Renders the `image 9` image.
+10. `FrameImage4`: Renders the `image 4` image.
+
+The components are structured based on the logical sections in the Figma frame, and the file paths are organized within the standard `src/pages` and `src/components` directories.
+
+The layout and styling are applied using inline styles. Some components, like `FrameGenericSystem`, have more complex styles that are generated programmatically. The component names are derived from the Figma node names, and the unique IDs are assigned the same as the Figma node IDs.
+
+The image paths are specified relative to the `src/public` directory, which is where the images are expected to be located.
