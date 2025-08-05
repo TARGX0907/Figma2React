@@ -9,4 +9,8 @@ dependencies = [
     "figmapy>=2018.1.0",
     "langchain>=0.3.27",
     "langchain-aws>=0.2.30",
+    "numpy>=2.3.2",
+    "pillow>=11.3.0",
+    "sentence-transformers>=5.0.0",
+    "torch>=2.7.1",
 ]

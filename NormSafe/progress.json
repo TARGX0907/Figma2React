@@ -1,0 +1,457 @@
+{
+  "components": [
+    {
+      "component_name": "AppBar",
+      "description": "Top navigation bar with NormSafe logo and user actions"
+    },
+    {
+      "component_name": "Breadcrumbs",
+      "description": "Navigation breadcrumbs showing current page hierarchy"
+    },
+    {
+      "component_name": "Stepper",
+      "description": "Enhanced progress stepper component supporting both simple and extended workflow views including data pipeline variant"
+    },
+    {
+      "component_name": "HelpChatbot",
+      "description": "Floating help button with expandable help panel and chatbot functionality"
+    }
+  ],
+  "images": [],
+  "styles": [
+    {
+      "style_name": "variables.css",
+      "description": "Global CSS variables for colors, typography, spacing, and layout"
+    },
+    {
+      "style_name": "AppBar.css",
+      "description": "Styles for the top navigation bar component"
+    },
+    {
+      "style_name": "Breadcrumbs.css",
+      "description": "Styles for the breadcrumb navigation component"
+    },
+    {
+      "style_name": "Stepper.css",
+      "description": "Enhanced styles for the progress stepper component with extended workflow support"
+    },
+    {
+      "style_name": "HelpChatbot.css",
+      "description": "Styles for the help and chatbot functionality"
+    },
+    {
+      "style_name": "Form1HelpChatbot.css",
+      "description": "Page-specific styles for the form page with help integration"
+    },
+    {
+      "style_name": "FormWorkflowOverview.css",
+      "description": "Styles for the comprehensive workflow overview page"
+    },
+    {
+      "style_name": "FormCreationStepper.css",
+      "description": "Responsive styles for the form creation stepper page with multi-step workflow"
+    },
+    {
+      "style_name": "DataPipelineCreationStepper.css",
+      "description": "Comprehensive styles for data pipeline creation stepper with ETL-focused design and auto-transition animations"
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_name": "help_toggle",
+      "type": "click",
+      "description": "Opens and closes the help panel overlay",
+      "source": "HelpChatbot",
+      "target": "HelpPanel",
+      "parameters": [
+        "isOpen",
+        "onToggle"
+      ],
+      "status": "complete"
+    },
+    {
+      "interaction_name": "breadcrumb_navigation",
+      "type": "click",
+      "description": "Navigation through breadcrumb links using React Router",
+      "source": "Breadcrumbs",
+      "target": "NavigationPages",
+      "parameters": [
+        "items",
+        "href"
+      ],
+      "status": "complete"
+    },
+    {
+      "interaction_name": "workflow_navigation",
+      "type": "click",
+      "description": "Navigate between different workflow views and form steps",
+      "source": "FormWorkflowOverview",
+      "target": "StepperNavigation",
+      "parameters": [
+        "currentStep",
+        "direction"
+      ],
+      "status": "complete"
+    },
+    {
+      "interaction_name": "stepper_step_navigation",
+      "type": "click",
+      "description": "Navigate between steps in the form creation stepper",
+      "source": "FormCreationStepper",
+      "target": "StepNavigation",
+      "parameters": [
+        "stepIndex",
+        "currentStep"
+      ],
+      "status": "complete"
+    },
+    {
+      "interaction_name": "stepper_auto_transition",
+      "type": "after_timeout",
+      "description": "Automatic transition to next frame after timeout",
+      "source": "FormCreationStepper",
+      "target": "NextFrame",
+      "parameters": [
+        "timeout",
+        "destination"
+      ],
+      "status": "complete"
+    },
+    {
+      "interaction_name": "data_pipeline_auto_transition",
+      "type": "after_timeout",
+      "description": "Automatic transition from data pipeline stepper after 800ms",
+      "source": "DataPipelineCreationStepper",
+      "target": "FormBuilderFrame",
+      "parameters": [
+        "timeout: 800ms",
+        "destination"
+      ],
+      "status": "complete"
+    }
+  ],
+  "frame": [
+    {
+      "NodeId": "2611:19239",
+      "frame_no": "5",
+      "frame_name": "Form 1 Help and Chatbot",
+      "description": "Form page with organisation domain setup, progress stepper, and integrated help/chatbot functionality",
+      "components": [
+        "AppBar",
+        "Breadcrumbs",
+        "Stepper",
+        "HelpChatbot"
+      ],
+      "styles": [
+        "variables.css",
+        "AppBar.css",
+        "Breadcrumbs.css",
+        "Stepper.css",
+        "HelpChatbot.css",
+        "Form1HelpChatbot.css"
+      ],
+      "images": [],
+      "interactions": [
+        {
+          "interaction_name": "help_toggle",
+          "type": "click",
+          "description": "Toggle help panel visibility",
+          "source": "FloatingActionButton",
+          "target": "HelpPanel",
+          "parameters": [
+            "isOpen"
+          ],
+          "status": "complete"
+        },
+        {
+          "interaction_name": "form_navigation",
+          "type": "click",
+          "description": "Navigate between form steps",
+          "source": "FormButtons",
+          "target": "StepperNavigation",
+          "parameters": [
+            "currentStep",
+            "direction"
+          ],
+          "status": "pending"
+        }
+      ],
+      "pending": [
+        {
+          "description": "Implement form validation and submission logic",
+          "parameters": [
+            "FormValidation",
+            "ReactHookForm",
+            "2611:19239"
+          ]
+        },
+        {
+          "description": "Add real chatbot integration with backend API",
+          "parameters": [
+            "ChatbotAPI",
+            "WebSocket",
+            "2611:19239"
+          ]
+        }
+      ]
+    },
+    {
+      "NodeId": "2611:18781",
+      "frame_no": "7",
+      "frame_name": "Frame 79 - Form Workflow Overview",
+      "description": "Comprehensive workflow overview page showing the complete 7-step form creation process with extended stepper and detailed descriptions",
+      "components": [
+        "AppBar",
+        "Breadcrumbs",
+        "Stepper"
+      ],
+      "styles": [
+        "variables.css",
+        "AppBar.css",
+        "Breadcrumbs.css",
+        "Stepper.css",
+        "FormWorkflowOverview.css"
+      ],
+      "images": [],
+      "interactions": [
+        {
+          "interaction_name": "workflow_step_navigation",
+          "type": "click",
+          "description": "Navigate between workflow steps",
+          "source": "WorkflowStepActions",
+          "target": "StepTransition",
+          "parameters": [
+            "currentStep",
+            "targetStep"
+          ],
+          "status": "complete"
+        },
+        {
+          "interaction_name": "breadcrumb_navigation",
+          "type": "click",
+          "description": "Navigate through application sections",
+          "source": "Breadcrumbs",
+          "target": "RouterNavigation",
+          "parameters": [
+            "route"
+          ],
+          "status": "complete"
+        }
+      ],
+      "pending": [
+        {
+          "description": "Implement step-by-step workflow progression with data persistence",
+          "parameters": [
+            "WorkflowManager",
+            "LocalStorage",
+            "2611:18781"
+          ]
+        },
+        {
+          "description": "Add dynamic step completion tracking and validation",
+          "parameters": [
+            "StepValidation",
+            "ProgressTracking",
+            "2611:18781"
+          ]
+        }
+      ]
+    },
+    {
+      "NodeId": "2611:18782",
+      "frame_no": "8",
+      "frame_name": "Frame 80 - Form Creation Stepper",
+      "description": "Interactive form creation stepper page showing 7-step workflow with automatic progression. Includes breadcrumbs navigation and auto-transition to next frame",
+      "components": [
+        "Breadcrumbs",
+        "Stepper"
+      ],
+      "styles": [
+        "variables.css",
+        "Breadcrumbs.css",
+        "Stepper.css",
+        "FormCreationStepper.css"
+      ],
+      "images": [],
+      "interactions": [
+        {
+          "interaction_name": "stepper_step_click",
+          "type": "click",
+          "description": "Click on stepper steps to navigate between completed and current steps",
+          "source": "StepperSteps",
+          "target": "StepContentChange",
+          "parameters": [
+            "stepIndex",
+            "allowedSteps"
+          ],
+          "status": "complete"
+        },
+        {
+          "interaction_name": "stepper_navigation_buttons",
+          "type": "click",
+          "description": "Use Next button to navigate through steps",
+          "source": "NavigationButtons",
+          "target": "StepProgression",
+          "parameters": [
+            "direction",
+            "currentStep"
+          ],
+          "status": "complete"
+        },
+        {
+          "interaction_name": "automatic_transition",
+          "type": "after_timeout",
+          "description": "Automatic transition to Frame 81 after 800ms timeout",
+          "source": "FormCreationStepper",
+          "target": "Frame81",
+          "parameters": [
+            "timeout: 800ms",
+            "destination: 2611:18844"
+          ],
+          "status": "complete"
+        }
+      ],
+      "pending": [
+        {
+          "description": "Add form validation for each step with real data source connections",
+          "parameters": [
+            "DataValidation",
+            "DatabaseConnection",
+            "2611:18782"
+          ]
+        },
+        {
+          "description": "Connect stepper progress to backend API for persistence",
+          "parameters": [
+            "ProgressAPI",
+            "StateManagement",
+            "2611:18782"
+          ]
+        }
+      ]
+    },
+    {
+      "NodeId": "2611:18844",
+      "frame_no": "9",
+      "frame_name": "Frame 81 - Data Pipeline Creation Stepper",
+      "description": "Advanced data pipeline creation stepper showing 7 specialized steps: Start, Organisation Domain, Data, ETL (active), Model, Version Controlling, Technical. Features detailed ETL configuration content and auto-transition capability",
+      "components": [
+        "Breadcrumbs",
+        "Stepper"
+      ],
+      "styles": [
+        "variables.css",
+        "Breadcrumbs.css",
+        "Stepper.css",
+        "DataPipelineCreationStepper.css"
+      ],
+      "images": [],
+      "interactions": [
+        {
+          "interaction_name": "data_pipeline_step_navigation",
+          "type": "click",
+          "description": "Navigate between data pipeline creation steps",
+          "source": "DataPipelineStepper",
+          "target": "ETLStepContent",
+          "parameters": [
+            "stepIndex",
+            "currentStep"
+          ],
+          "status": "complete"
+        },
+        {
+          "interaction_name": "etl_configuration",
+          "type": "click",
+          "description": "Configure ETL processes within the active step",
+          "source": "ETLConfigSection",
+          "target": "ETLDetails",
+          "parameters": [
+            "extractConfig",
+            "transformConfig",
+            "loadConfig"
+          ],
+          "status": "pending"
+        },
+        {
+          "interaction_name": "automatic_transition",
+          "type": "after_timeout",
+          "description": "Automatic transition to next frame after 800ms timeout",
+          "source": "DataPipelineCreationStepper",
+          "target": "FormBuilderFrame",
+          "parameters": [
+            "timeout: 800ms",
+            "destination: 2611:18906"
+          ],
+          "status": "complete"
+        }
+      ],
+      "pending": [
+        {
+          "description": "Implement ETL configuration forms with real database connections",
+          "parameters": [
+            "ETLConfiguration",
+            "DatabaseConnectors",
+            "2611:18844"
+          ]
+        },
+        {
+          "description": "Add data pipeline validation and testing capabilities",
+          "parameters": [
+            "PipelineValidation",
+            "DataTesting",
+            "2611:18844"
+          ]
+        },
+        {
+          "description": "Connect to backend data pipeline orchestration system",
+          "parameters": [
+            "PipelineOrchestrator",
+            "WorkflowEngine",
+            "2611:18844"
+          ]
+        }
+      ]
+    }
+  ],
+  "app.js": {
+    "description": "Main application component with React Router setup for navigation between form pages, workflow overview, form creation stepper, and data pipeline creation stepper",
+    "components": [
+      "Form1HelpChatbot",
+      "FormWorkflowOverview",
+      "FormCreationStepper",
+      "DataPipelineCreationStepper"
+    ],
+    "styles": [
+      "variables.css",
+      "App.css"
+    ],
+    "images": [],
+    "interactions": [
+      {
+        "interaction_name": "app_routing",
+        "type": "routing",
+        "description": "Handle navigation between different pages using React Router",
+        "implementation": "React Router DOM v6",
+        "status": "complete"
+      }
+    ],
+    "pending": [
+      {
+        "description": "Add error boundary for production error handling",
+        "parameters": [
+          "ErrorBoundary",
+          "ErrorHandling",
+          "Fallback"
+        ]
+      },
+      {
+        "description": "Implement global state management for form data and workflow state",
+        "parameters": [
+          "Context API",
+          "useReducer",
+          "FormState"
+        ]
+      }
+    ]
+  }
+}

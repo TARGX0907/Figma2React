@@ -1,0 +1,293 @@
+/* FormCreationStepper.css */
+.form-creation-stepper {
+  min-height: 100vh;
+  background: var(--background-default);
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-xl) var(--spacing-xl) 0;
+}
+
+.stepper-container {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.stepper-header {
+  margin-bottom: var(--spacing-xl);
+  padding-left: var(--spacing-lg);
+}
+
+.stepper-workflow {
+  margin-bottom: var(--spacing-xxl);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  background: var(--surface-paper);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.stepper-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.step-content-wrapper {
+  background: var(--surface-paper);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xxl);
+  box-shadow: var(--shadow-sm);
+  min-height: 400px;
+}
+
+.step-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.step-content h2 {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+}
+
+.step-content p {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body1);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Data Configuration Form */
+.data-config-form {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.form-group label {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body2);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.form-group input,
+.form-group select {
+  padding: var(--spacing-md);
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body1);
+  color: var(--text-primary);
+  background: var(--surface-paper);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-main);
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.form-group input::placeholder {
+  color: var(--text-disabled);
+}
+
+/* Stepper Navigation - Only Next button layout */
+.stepper-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  background: var(--surface-paper);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.step-indicator {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body2);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--surface-subtle);
+  border-radius: var(--border-radius-md);
+}
+
+/* Only Next Button Styles */
+.btn-primary {
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body1);
+  font-weight: var(--font-weight-medium);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+  background: var(--primary-main);
+  color: var(--primary-contrast);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .form-creation-stepper {
+    padding: var(--spacing-lg) var(--spacing-md) 0;
+  }
+
+  .stepper-container {
+    width: 100%;
+  }
+
+  .stepper-header {
+    padding-left: 0;
+  }
+
+  .stepper-workflow {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .step-content-wrapper {
+    padding: var(--spacing-lg);
+    min-height: 300px;
+  }
+
+  .stepper-navigation {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+  }
+
+  .stepper-navigation .step-indicator {
+    text-align: center;
+    width: 100%;
+  }
+
+  .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .data-config-form {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-creation-stepper {
+    padding: var(--spacing-md) var(--spacing-sm) 0;
+  }
+
+  .step-content h2 {
+    font-size: var(--font-size-h3);
+  }
+
+  .stepper-workflow {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+}
+
+/* Auto-transition indicator */
+.auto-transition-indicator {
+  position: fixed;
+  bottom: var(--spacing-lg);
+  right: var(--spacing-lg);
+  background: var(--surface-paper);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-md);
+  font-size: var(--font-size-caption);
+  color: var(--text-secondary);
+  opacity: 0.8;
+  animation: fadeInOut 800ms ease-in-out;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.8; }
+}
+
+/* Loading States */
+.step-content.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-light);
+  border-top: 3px solid var(--primary-main);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Form Validation States */
+.form-group.error input,
+.form-group.error select {
+  border-color: var(--error-main);
+  box-shadow: 0 0 0 2px var(--error-light);
+}
+
+.form-group.success input,
+.form-group.success select {
+  border-color: var(--success-main);
+  box-shadow: 0 0 0 2px var(--success-light);
+}
+
+.error-message {
+  font-size: var(--font-size-caption);
+  color: var(--error-main);
+  margin-top: var(--spacing-xs);
+}
+
+.success-message {
+  font-size: var(--font-size-caption);
+  color: var(--success-main);
+  margin-top: var(--spacing-xs);
+}
+
+/* Match Figma layout exactly */
+.stepper-workflow .stepper-container {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+}
+
+/* No AppBar styling needed - removed AppBar completely */

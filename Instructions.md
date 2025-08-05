@@ -6,30 +6,31 @@
    - Use `create_react_app(appName)` to set up the React project structure (includes src/components, src/pages, src/styles, public/images, progress.json).
 3. **Get the Figma Page index:**
    - Use `get_page_index(downloaded_file, page_name)` to get the index of the page to convert to react-app. Prompt the user for the page-name.
-4. **For Each Frame in the Page:**
-   1. Get frame data: `get_figma_frame_details(page_no, frame_no, downloaded_file)`
-   2. Download images: `download_figma_images(file_key, node_ids_names, images_location, appName)` using `image_node_ids` from step 1
-   3. Get project structure: `get_project_structure(appName)`
-   4. Check progress: `read_progress(appName)`
-   5. If the frame requires more context, read next frame.
-   6. Generate React code (see guidelines below)
-   7. Update progress: `store_progress(appName, progress)`
-   8. Update required modules in `appName/package.json`
+4. **Get the order of the frames in the specified page:**
+   - Use `get_frames_order(downloaded_file: str, page_no: int, order_by: str = "flow")` to get the flow and order of frames.
+5. **For Each Frame in the Page:**
+   1. Get frame data: `get_figma_frame_details(page_no, frame_no, downloaded_file)`.
+   2. Download images: `download_figma_images(file_key, node_ids_names, images_location, appName)` using `image_node_ids` from step 1.
+   3. Get project structure: `get_project_structure(appName)`.
+   4. Check progress: `read_progress(appName)`.
+   5. Generate React code (see guidelines below).
+   6. If the frame has no navigation interactions linking to other frames, generate it as a standalone page/component. Only implement routing connections when processing frames that have explicit navigation interactions (clicks, transitions) to other frames in the design.
+   7. Update progress: `store_progress(appName, progress)`.
+   8. Update required modules in `appName/package.json`.
 
 **Guidelines for Code Generation:**
 - Extract typography, color, and spacing to CSS variables/theme.
-- Use Google Fonts or custom fonts as in Figma.
 - Follow naming conventions (PascalCase for components, kebab-case for CSS).
-- Optimize images, add alt text, use lazy loading.
 - Ensure responsive design (CSS Grid, Flexbox, media queries):
-  * If the Figma design is for mobile, implement responsive layouts that adapt to desktop/laptop screens as well and vice-versa.
-  * Use relative units (%, em, rem) rather than fixed pixel values where appropriate
+  * Use relative units (%, em, rem) rather than fixed pixel values
   * Apply appropriate max-width containers for larger screens
 - Add accessibility (semantic HTML, ARIA, keyboard navigation).
-- Map Figma interactions to React Router/state/hooks.
-- Reuse styles via shared classes or styled-components.
-- Handle missing assets and loading states.
-- Add comments for custom logic; update README as needed.
+- Map Figma interactions to React patterns:
+  * Navigation interactions → React Router (useNavigate, Link components)
+  * Form interactions → onSubmit, onChange handlers, validation
+  * State changes → useState, useReducer, useContext for global state
+- Reuse styles via shared classes. Ensure proper paths for imports.
+- Update progress: `store_progress(appName, progress)`.
 
 **Progress Format:** (see appendix for full JSON)
 - Track components, images, styles, pages, and pending requirements in `progress.json`.
@@ -48,6 +49,17 @@
   "styles": [
     { "style_name": "<StyleName>", "description": "<Scope>" }
   ],
+  "interactions": [
+    {
+      "interaction_name": "<InteractionName>",
+      "type": "<click|hover|scroll|navigation>",
+      "description": "<What it does>",
+      "source": "<ComponentOrElement>",
+      "target": "<ComponentOrPage>",
+      "parameters": ["<param1>", "<param2>"],
+      "status": "<pending|complete>"
+    }
+  ],
   "frame": [
     {
       "NodeId": "<NodeId>",
@@ -57,6 +69,17 @@
       "components": [ "<ComponentName1>" ],
       "styles": [ "<StyleName1>" ],
       "images": [ "<ImageFileName1>" ],
+      "interactions": [
+        {
+          "interaction_name": "<InteractionName>",
+          "type": "<click|hover|scroll|navigation>",
+          "description": "<What it does>",
+          "source": "<ComponentOrElement>",
+          "target": "<ComponentOrPage>",
+          "parameters": ["<param1>", "<param2>"],
+          "status": "<pending|complete>"
+        }
+      ],
       "pending": [
         { "description": "<Pending task>", "parameters": ["<RelatedComponent>", "<LibraryOrTool>", "<OptionalNodeID>"] }
       ]
@@ -67,6 +90,15 @@
     "components": [ "<ComponentName1>" ],
     "styles": [ "<StyleName1>" ],
     "images": [ "<ImageFileName1>" ],
+    "interactions": [
+      {
+        "interaction_name": "<InteractionName>",
+        "type": "<routing|state-management|form-handling|api-calls>",
+        "description": "<What it does>",
+        "implementation": "<React Router|useState|useEffect|axios>",
+        "status": "<pending|complete>"
+      }
+    ],
     "pending": [
       { "description": "<Pending task>", "parameters": ["<RelatedComponent>", "<LibraryOrTool>", "<OptionalNodeID>"] }
     ]
