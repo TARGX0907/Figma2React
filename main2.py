@@ -1,5 +1,6 @@
 # FastMCP Server Implementation for Amazon Bedrock Claude Integration
 import asyncio
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -48,6 +49,53 @@ def read_file(file_path: str) -> str:
     
     except Exception as e:
         return f"Error reading file: {str(e)}"
+
+@mcp.tool()
+def list_available_tools() -> str:
+    """
+    List all available MCP tools and their descriptions.
+    
+    Returns:
+        str: List of all available tools with descriptions
+    """
+    tools_info = """Available MCP Tools for Figma2React:
+
+1. read_file(file_path: str)
+   - Read the contents of a text file
+
+2. list_directory(directory_path: str = ".")
+   - List files and directories in the specified path
+
+3. run_shell_command(command: str, working_directory: str = ".")
+   - Execute a shell command safely (limited to safe commands)
+
+4. convert_figma_to_json(figma_url: str, figma_token: str = None, output_path: str = "figma_data.json")
+   - Convert a Figma design file to comprehensive JSON format
+
+5. download_figma_images(figma_url: str, node_ids: str, figma_token: str = None, output_dir: str = "images", image_format: str = "png", scale: float = 1.0)
+   - Download images from specific Figma nodes
+
+6. generate_react_from_figma(figma_url: str, figma_token: str = None, depth: int = 3)
+   - Generate React components from Figma design using AI analysis
+
+7. extract_figma_file_key(figma_url: str)
+   - Extract file key from Figma URL
+
+8. extract_all_figma_data(figma_url: str, figma_token: str = None, output_path: str = "comprehensive_figma_data.json")
+   - Extract comprehensive Figma data including components, styles, and structured tree
+
+9. check_node_for_images(figma_url: str, node_id: str, figma_token: str = None)
+   - Check if a specific Figma node contains image content
+
+10. list_available_tools()
+    - List all available MCP tools and their descriptions
+
+Usage Notes:
+- Most tools require a FIGMA_TOKEN environment variable or figma_token parameter
+- AWS credentials are required for React generation (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY)
+- Figma URLs should be in format: https://www.figma.com/design/FILE_ID/Design-Name
+"""
+    return tools_info
 
 @mcp.tool()
 def list_directory(directory_path: str = ".") -> str:
@@ -288,6 +336,139 @@ Generated Components:
         
     except Exception as e:
         return f"Error during React generation: {str(e)}"
+
+@mcp.tool()
+async def extract_figma_file_key(figma_url: str) -> str:
+    """
+    Extract file key from Figma URL.
+    
+    Args:
+        figma_url: Figma file URL
+    
+    Returns:
+        str: Extracted file key or error message
+    """
+    try:
+        # Use a dummy token since we're just extracting the URL
+        converter = Figma2React("dummy")
+        file_key = converter.extract_file_key(figma_url)
+        
+        if not file_key:
+            return "Error: Invalid Figma URL format. Please provide a valid Figma design URL."
+        
+        return f"File key extracted: {file_key}"
+        
+    except Exception as e:
+        return f"Error extracting file key: {str(e)}"
+
+@mcp.tool()
+async def extract_all_figma_data(figma_url: str, figma_token: str = None, output_path: str = "comprehensive_figma_data.json") -> str:
+    """
+    Extract comprehensive Figma data including components, styles, and structured tree.
+    
+    Args:
+        figma_url: Figma file URL
+        figma_token: Figma API token (optional if set in environment)
+        output_path: Output file path for the comprehensive data
+    
+    Returns:
+        str: Extraction result with metadata
+    """
+    try:
+        # Get token from parameter or environment
+        token = figma_token or os.getenv('FIGMA_TOKEN')
+        if not token:
+            return "Error: Figma token required. Provide as parameter or set FIGMA_TOKEN environment variable."
+        
+        # Initialize converter
+        converter = Figma2React(token)
+        
+        # Extract file key from URL
+        file_key = converter.extract_file_key(figma_url)
+        if not file_key:
+            return "Error: Invalid Figma URL. Please provide a valid Figma design URL."
+        
+        # Extract all data
+        result = await converter.extract_all_data(file_key, output_path)
+        
+        if "error" in result:
+            return f"Data extraction failed: {result['error']}"
+        
+        return f"""Comprehensive Figma data extracted successfully!
+
+Output file: {result['file_path']}
+Components found: {result['components_count']}
+Styles found: {result['styles_count']}
+Success: {result['success']}
+"""
+        
+    except Exception as e:
+        return f"Error during data extraction: {str(e)}"
+
+@mcp.tool()
+async def check_node_for_images(figma_url: str, node_id: str, figma_token: str = None) -> str:
+    """
+    Check if a specific Figma node contains image content.
+    
+    Args:
+        figma_url: Figma file URL
+        node_id: Node ID to check for image content
+        figma_token: Figma API token (optional if set in environment)
+    
+    Returns:
+        str: Result indicating if node has image content
+    """
+    try:
+        # Get token from parameter or environment
+        token = figma_token or os.getenv('FIGMA_TOKEN')
+        if not token:
+            return "Error: Figma token required. Provide as parameter or set FIGMA_TOKEN environment variable."
+        
+        # Initialize converter
+        converter = Figma2React(token)
+        
+        # Extract file key from URL
+        file_key = converter.extract_file_key(figma_url)
+        if not file_key:
+            return "Error: Invalid Figma URL. Please provide a valid Figma design URL."
+        
+        # Get file data to find the node
+        figma_data = await converter.make_figma_request(f"files/{file_key}")
+        if "error" in figma_data:
+            return f"Error fetching Figma data: {figma_data['error']}"
+        
+        # Find the node in the document tree
+        def find_node(nodes, target_id):
+            for node in nodes:
+                if node.get("id") == target_id:
+                    return node
+                if "children" in node:
+                    found = find_node(node["children"], target_id)
+                    if found:
+                        return found
+            return None
+        
+        document = figma_data.get("document", {})
+        if "children" in document:
+            target_node = find_node(document["children"], node_id)
+            if target_node:
+                has_image = converter._node_has_image_content(target_node)
+                return f"""Node analysis for ID: {node_id}
+
+Node name: {target_node.get('name', 'Unknown')}
+Node type: {target_node.get('type', 'Unknown')}
+Contains image content: {'Yes' if has_image else 'No'}
+
+Node details:
+{json.dumps(target_node, indent=2)[:500]}...
+"""
+            else:
+                return f"Node with ID '{node_id}' not found in the document."
+        else:
+            return "No document structure found in Figma data."
+        
+    except Exception as e:
+        return f"Error checking node for images: {str(e)}"
 
 if __name__ == "__main__":
     import os

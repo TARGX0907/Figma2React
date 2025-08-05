@@ -8,25 +8,26 @@ import boto3
 class BedrockClaudeWithFastMCP:
     def __init__(self):
         # Get AWS credentials from environment variables
-        aws_access_key_id = os.getenv('AWS_ACCESS_KEY_ID')
-        aws_secret_access_key = os.getenv('AWS_SECRET_ACCESS_KEY')
-        aws_session_token = os.getenv('AWS_SESSION_TOKEN')
-        aws_region = os.getenv('AWS_REGION')
-        if not aws_access_key_id or not aws_secret_access_key:
+        self.aws_access_key_id = os.getenv('AWS_ACCESS_KEY_ID')
+        self.aws_secret_access_key = os.getenv('AWS_SECRET_ACCESS_KEY')
+        self.aws_session_token = os.getenv('AWS_SESSION_TOKEN')
+        self.region_name = os.getenv('AWS_REGION', 'us-east-1')  # Default to us-east-1
+        
+        if not self.aws_access_key_id or not self.aws_secret_access_key:
             error_msg = "AWS credentials not found! Set AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables."
-            if aws_session_token:
+            if self.aws_session_token:
                 error_msg += " For temporary credentials, also ensure AWS_SESSION_TOKEN is set."
             raise ValueError(error_msg)
         
         # Create Bedrock client with explicit credentials
         self.bedrock = boto3.client(
             'bedrock-runtime',
-            region_name=aws_region,
-            aws_access_key_id=aws_access_key_id,
-            aws_secret_access_key=aws_secret_access_key,
-            aws_session_token=aws_session_token if aws_session_token else None
+            region_name=self.region_name,
+            aws_access_key_id=self.aws_access_key_id,
+            aws_secret_access_key=self.aws_secret_access_key,
+            aws_session_token=self.aws_session_token if self.aws_session_token else None
         )
-        self.model_id = os.getenv('AWS_MODEL_ID')  # Using Claude 3 Haiku for faster response
+        self.model_id = os.getenv('AWS_MODEL_ID', 'anthropic.claude-3-haiku-20240307-v1:0')  # Default model
     
     def get_available_tools(self, mcp_instance) -> List[Dict[str, Any]]:
         """Get tools from FastMCP server"""
@@ -109,6 +110,9 @@ class BedrockClaudeWithFastMCP:
         if conversation_history is None:
             conversation_history = []
         
+        # Get available tools
+        available_tools = self.get_available_tools(mcp_instance)
+        
         # Add user message
         conversation_history.append({"role": "user", "content": message})
         
@@ -117,7 +121,8 @@ class BedrockClaudeWithFastMCP:
         body = {
             "anthropic_version": "bedrock-2023-05-31",
             "max_tokens": 4000,
-            "messages": conversation_history
+            "messages": conversation_history,
+            "tools": available_tools if available_tools else None
         }
         
         response = self.bedrock.invoke_model(
