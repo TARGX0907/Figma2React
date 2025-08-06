@@ -19,8 +19,10 @@
    8. Update required modules in `appName/package.json`.
 
 **Guidelines for Code Generation:**
+- before generating any code and modifying the files, analyze the existing codebase and relevant assets to avoid duplication and redundant code generation.
+- In case files already present then check the content in detail before modifying anything.
+- Focus on generating maintainable UI components than business logic as developer will fill in the logic needed.
 - Extract typography, color, and spacing to CSS variables/theme.
-- Follow naming conventions (PascalCase for components, kebab-case for CSS).
 - Ensure responsive design (CSS Grid, Flexbox, media queries):
   * Use relative units (%, em, rem) rather than fixed pixel values
   * Apply appropriate max-width containers for larger screens

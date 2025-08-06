@@ -28,6 +28,7 @@ mcp = FastMCP()
 text_embedding_model = None
 visual_embedding_model = None
 figmaPy = None
+
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
@@ -532,6 +533,7 @@ async def get_frames_order(downloaded_file: str, page_no: int, order_by: str = "
         return {
             "success": False,
             "message": "An error occurred while retrieving frames order.",
+            
             "error": str(e),
             "frames_order": [],
             "total_frames": 0
@@ -1380,6 +1382,693 @@ def extract_file_key_from_filename(filename: str) -> Optional[str]:
     # If you store the file key in the filename or have another way to retrieve it
     # For now, return None and handle in calling code
     return None
+
+@mcp.tool()
+async def compare_existing_code(appName: str, filename: str, proposed_code: str) -> Dict[str, Any]:
+    """
+    Compare proposed code with existing file content to identify redundancy and suggest optimizations.
+    
+    Args:
+        appName (str): Name of the React application directory.
+        filename (str): Path to the file to compare against (e.g., 'src/components/Button.js').
+        proposed_code (str): The new code to compare with existing content.
+    
+    Returns:
+        Dict[str, Any]: {
+            "success": bool,
+            "is_redundant": bool,
+            "similarity_score": float,  # 0.0 to 1.0
+            "differences": List[Dict],  # Detailed diff analysis
+            "recommendation": str,      # What action to take
+            "existing_content": Optional[str],
+            "optimized_merge": Optional[str],  # Suggested merged version
+            "token_savings": Optional[int],
+            "error": Optional[str]
+        }
+    """
+    try:
+        file_path = Path(appName) / filename
+        
+        # Check if file exists
+        if not file_path.exists():
+            return {
+                "success": True,
+                "is_redundant": False,
+                "similarity_score": 0.0,
+                "differences": [],
+                "recommendation": "CREATE_NEW_FILE",
+                "existing_content": None,
+                "optimized_merge": proposed_code,
+                "token_savings": 0,
+                "message": f"File {filename} does not exist. Safe to create new file."
+            }
+        
+        # Read existing content
+        with open(file_path, 'r', encoding='utf-8') as f:
+            existing_content = f.read()
+        
+        # Calculate similarity using simple text comparison
+        similarity_score = _calculate_text_similarity(existing_content, proposed_code)
+        
+        # Perform detailed diff analysis
+        differences = _analyze_code_differences(existing_content, proposed_code)
+        
+        # Determine if content is redundant
+        is_redundant = similarity_score > 0.95  # 95% similarity threshold
+        
+        # Generate recommendations
+        recommendation, optimized_merge = _generate_code_recommendations(
+            existing_content, proposed_code, similarity_score, differences
+        )
+        
+        # Calculate potential token savings
+        token_savings = _estimate_token_savings(existing_content, proposed_code, optimized_merge)
+        
+        return {
+            "success": True,
+            "is_redundant": is_redundant,
+            "similarity_score": round(similarity_score, 3),
+            "differences": differences,
+            "recommendation": recommendation,
+            "existing_content": existing_content,
+            "optimized_merge": optimized_merge,
+            "token_savings": token_savings,
+            "message": f"Code comparison completed. Similarity: {similarity_score:.1%}"
+        }
+        
+    except Exception as e:
+        return {
+            "success": False,
+            "error": str(e),
+            "is_redundant": False,
+            "similarity_score": 0.0,
+            "differences": [],
+            "recommendation": "ERROR"
+        }
+
+def _calculate_text_similarity(text1: str, text2: str) -> float:
+    """Calculate similarity between two text blocks using sequence matching."""
+    import difflib
+    
+    # Normalize whitespace and split into lines
+    lines1 = [line.strip() for line in text1.splitlines() if line.strip()]
+    lines2 = [line.strip() for line in text2.splitlines() if line.strip()]
+    
+    # Use SequenceMatcher for similarity calculation
+    matcher = difflib.SequenceMatcher(None, lines1, lines2)
+    return matcher.ratio()
+
+def _analyze_code_differences(existing: str, proposed: str) -> List[Dict]:
+    """Analyze differences between existing and proposed code."""
+    import difflib
+    
+    existing_lines = existing.splitlines()
+    proposed_lines = proposed.splitlines()
+    
+    differ = difflib.unified_diff(
+        existing_lines, 
+        proposed_lines, 
+        fromfile='existing', 
+        tofile='proposed',
+        lineterm=''
+    )
+    
+    differences = []
+    current_chunk = {"type": None, "lines": [], "line_numbers": []}
+    
+    for line in differ:
+        if line.startswith('@@'):
+            # Save previous chunk if it exists
+            if current_chunk["lines"]:
+                differences.append(current_chunk.copy())
+                current_chunk = {"type": None, "lines": [], "line_numbers": []}
+            continue
+            
+        if line.startswith('-'):
+            if current_chunk["type"] != "removed":
+                if current_chunk["lines"]:
+                    differences.append(current_chunk.copy())
+                current_chunk = {"type": "removed", "lines": [], "line_numbers": []}
+            current_chunk["lines"].append(line[1:])
+            
+        elif line.startswith('+'):
+            if current_chunk["type"] != "added":
+                if current_chunk["lines"]:
+                    differences.append(current_chunk.copy())
+                current_chunk = {"type": "added", "lines": [], "line_numbers": []}
+            current_chunk["lines"].append(line[1:])
+            
+        elif line.startswith(' '):
+            if current_chunk["lines"]:
+                differences.append(current_chunk.copy())
+                current_chunk = {"type": None, "lines": [], "line_numbers": []}
+    
+    # Add final chunk
+    if current_chunk["lines"]:
+        differences.append(current_chunk)
+    
+    return differences
+
+def _generate_code_recommendations(existing: str, proposed: str, similarity: float, differences: List[Dict]) -> tuple:
+    """Generate recommendations and optimized merge based on analysis."""
+    
+    if similarity > 0.95:
+        return "SKIP_REDUNDANT", existing
+    elif similarity > 0.80:
+        # High similarity - suggest merging improvements
+        optimized = _merge_code_intelligently(existing, proposed, differences)
+        return "MERGE_IMPROVEMENTS", optimized
+    elif similarity > 0.50:
+        # Moderate similarity - suggest careful review
+        return "REVIEW_CHANGES", proposed
+    else:
+        # Low similarity - completely different
+        return "REPLACE_CONTENT", proposed
+
+def _merge_code_intelligently(existing: str, proposed: str, differences: List[Dict]) -> str:
+    """Intelligently merge existing and proposed code to keep the best parts."""
+    
+    # For now, use a simple strategy: prefer proposed code but keep existing imports and structure
+    existing_lines = existing.splitlines()
+    proposed_lines = proposed.splitlines()
+    
+    # Extract imports from existing code
+    existing_imports = [line for line in existing_lines if line.strip().startswith(('import ', 'from '))]
+    
+    # Extract imports from proposed code
+    proposed_imports = [line for line in proposed_lines if line.strip().startswith(('import ', 'from '))]
+    
+    # Merge imports (avoid duplicates)
+    all_imports = list(set(existing_imports + proposed_imports))
+    all_imports.sort()
+    
+    # Get non-import lines from proposed code
+    proposed_content = [line for line in proposed_lines if not line.strip().startswith(('import ', 'from '))]
+    
+    # Merge everything
+    merged = all_imports + [''] + proposed_content
+    return '\n'.join(merged)
+
+def _estimate_token_savings(existing: str, proposed: str, optimized: Optional[str]) -> int:
+    """Estimate token savings from optimization."""
+    if optimized is None:
+        return 0
+    
+    # Rough token estimation (1 token ≈ 4 characters)
+    existing_tokens = len(existing) // 4
+    optimized_tokens = len(optimized) // 4
+    
+    return max(0, existing_tokens - optimized_tokens)
+
+@mcp.tool()
+async def summarize_figma_frame(frame_data: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Generate a comprehensive summary of a Figma frame's structure and content.
+    
+    Args:
+        frame_data (Dict): Frame details from get_figma_frame_details or similar.
+    
+    Returns:
+        Dict[str, Any]: {
+            "success": bool,
+            "summary": Dict containing:
+                - "basic_info": Frame name, type, dimensions
+                - "component_hierarchy": Structured breakdown of elements
+                - "text_content": All text found in the frame
+                - "interactive_elements": Buttons, inputs, clickable items
+                - "styling_summary": Colors, fonts, layouts used
+                - "complexity_score": 1-10 rating of frame complexity
+                - "suggested_components": Recommended React components
+                - "conversion_notes": Important notes for React conversion
+            "error": Optional[str]
+        }
+    """
+    try:
+        if not isinstance(frame_data, dict):
+            return {
+                "success": False,
+                "error": "Invalid frame data provided. Expected dictionary."
+            }
+        
+        summary = {
+            "basic_info": _extract_basic_info(frame_data),
+            "component_hierarchy": _analyze_component_hierarchy(frame_data),
+            "text_content": _extract_text_content(frame_data),
+            "interactive_elements": _find_interactive_elements(frame_data),
+            "styling_summary": _analyze_styling(frame_data),
+            "images_and_media": _find_images_and_media(frame_data),
+            "layout_analysis": _analyze_layout_structure(frame_data)
+        }
+        
+        # Calculate complexity score
+        summary["complexity_score"] = _calculate_complexity_score(summary)
+        
+        # Generate React component suggestions
+        summary["suggested_components"] = _suggest_react_components(summary)
+        
+        # Add conversion notes
+        summary["conversion_notes"] = _generate_conversion_notes(summary)
+        
+        return {
+            "success": True,
+            "summary": summary,
+            "message": f"Frame summary generated successfully. Complexity: {summary['complexity_score']}/10"
+        }
+        
+    except Exception as e:
+        return {
+            "success": False,
+            "error": str(e),
+            "summary": None
+        }
+
+def _extract_basic_info(frame_data: Dict) -> Dict:
+    """Extract basic frame information."""
+    basic_info = {
+        "name": frame_data.get("name", "Unnamed Frame"),
+        "type": frame_data.get("type", "FRAME"),
+        "id": frame_data.get("id", ""),
+        "dimensions": {},
+        "position": {}
+    }
+    
+    # Extract dimensions and position
+    if "absoluteBoundingBox" in frame_data:
+        bbox = frame_data["absoluteBoundingBox"]
+        basic_info["dimensions"] = {
+            "width": bbox.get("width", 0),
+            "height": bbox.get("height", 0)
+        }
+        basic_info["position"] = {
+            "x": bbox.get("x", 0),
+            "y": bbox.get("y", 0)
+        }
+    
+    return basic_info
+
+def _analyze_component_hierarchy(frame_data: Dict) -> Dict:
+    """Analyze the component hierarchy and structure."""
+    hierarchy = {
+        "total_elements": 0,
+        "element_types": {},
+        "max_depth": 0,
+        "structure": []
+    }
+    
+    def traverse_hierarchy(node, depth=0):
+        if not isinstance(node, dict):
+            return
+        
+        hierarchy["total_elements"] += 1
+        hierarchy["max_depth"] = max(hierarchy["max_depth"], depth)
+        
+        node_type = node.get("type", "UNKNOWN")
+        hierarchy["element_types"][node_type] = hierarchy["element_types"].get(node_type, 0) + 1
+        
+        # Build structure representation
+        element_info = {
+            "type": node_type,
+            "name": node.get("name", "unnamed"),
+            "depth": depth,
+            "has_children": "children" in node and len(node.get("children", [])) > 0
+        }
+        hierarchy["structure"].append(element_info)
+        
+        # Recursively process children
+        for child in node.get("children", []):
+            traverse_hierarchy(child, depth + 1)
+    
+    traverse_hierarchy(frame_data)
+    return hierarchy
+
+def _extract_text_content(frame_data: Dict) -> Dict:
+    """Extract all text content from the frame."""
+    text_info = {
+        "text_elements": [],
+        "total_characters": 0,
+        "unique_fonts": set(),
+        "text_by_type": {}
+    }
+    
+    def find_text(node):
+        if not isinstance(node, dict):
+            return
+        
+        if node.get("type") == "TEXT" and "characters" in node:
+            text_data = {
+                "content": node["characters"],
+                "name": node.get("name", "unnamed"),
+                "character_count": len(node["characters"])
+            }
+            
+            # Extract font information
+            if "style" in node:
+                style = node["style"]
+                if "fontFamily" in style:
+                    text_info["unique_fonts"].add(style["fontFamily"])
+                    text_data["font"] = style["fontFamily"]
+                if "fontSize" in style:
+                    text_data["font_size"] = style["fontSize"]
+            
+            text_info["text_elements"].append(text_data)
+            text_info["total_characters"] += len(node["characters"])
+            
+            # Categorize by potential purpose
+            content_lower = node["characters"].lower()
+            if any(word in content_lower for word in ["button", "click", "submit", "login"]):
+                text_info["text_by_type"]["interactive"] = text_info["text_by_type"].get("interactive", [])
+                text_info["text_by_type"]["interactive"].append(text_data)
+            elif any(word in content_lower for word in ["title", "heading", "header"]):
+                text_info["text_by_type"]["headings"] = text_info["text_by_type"].get("headings", [])
+                text_info["text_by_type"]["headings"].append(text_data)
+            else:
+                text_info["text_by_type"]["content"] = text_info["text_by_type"].get("content", [])
+                text_info["text_by_type"]["content"].append(text_data)
+        
+        # Recursively search children
+        for child in node.get("children", []):
+            find_text(child)
+    
+    find_text(frame_data)
+    text_info["unique_fonts"] = list(text_info["unique_fonts"])
+    return text_info
+
+def _find_interactive_elements(frame_data: Dict) -> Dict:
+    """Identify potentially interactive elements."""
+    interactive = {
+        "buttons": [],
+        "inputs": [],
+        "clickable_areas": [],
+        "total_interactive": 0
+    }
+    
+    def find_interactive(node):
+        if not isinstance(node, dict):
+            return
+        
+        node_name = node.get("name", "").lower()
+        node_type = node.get("type", "")
+        
+        # Detect buttons
+        if any(keyword in node_name for keyword in ["button", "btn", "click", "submit", "action"]):
+            interactive["buttons"].append({
+                "name": node.get("name", "unnamed"),
+                "type": node_type,
+                "id": node.get("id", "")
+            })
+            interactive["total_interactive"] += 1
+        
+        # Detect inputs
+        elif any(keyword in node_name for keyword in ["input", "field", "textbox", "search", "form"]):
+            interactive["inputs"].append({
+                "name": node.get("name", "unnamed"),
+                "type": node_type,
+                "id": node.get("id", "")
+            })
+            interactive["total_interactive"] += 1
+        
+        # Check for interactions/prototyping
+        if "interactions" in node and node["interactions"]:
+            interactive["clickable_areas"].append({
+                "name": node.get("name", "unnamed"),
+                "type": node_type,
+                "interaction_count": len(node["interactions"])
+            })
+            interactive["total_interactive"] += 1
+        
+        # Recursively search children
+        for child in node.get("children", []):
+            find_interactive(child)
+    
+    find_interactive(frame_data)
+    return interactive
+
+def _analyze_styling(frame_data: Dict) -> Dict:
+    """Analyze styling patterns used in the frame."""
+    styling = {
+        "colors": {"fills": [], "strokes": []},
+        "effects": [],
+        "border_radius": [],
+        "opacity_values": [],
+        "layout_modes": []
+    }
+    
+    def analyze_styles(node):
+        if not isinstance(node, dict):
+            return
+        
+        # Extract fill colors
+        if "fills" in node and isinstance(node["fills"], list):
+            for fill in node["fills"]:
+                if isinstance(fill, dict) and fill.get("type") == "SOLID":
+                    color = fill.get("color", {})
+                    if color:
+                        color_info = {
+                            "r": round(color.get("r", 0) * 255),
+                            "g": round(color.get("g", 0) * 255),
+                            "b": round(color.get("b", 0) * 255),
+                            "a": color.get("a", 1)
+                        }
+                        if color_info not in styling["colors"]["fills"]:
+                            styling["colors"]["fills"].append(color_info)
+        
+        # Extract stroke colors
+        if "strokes" in node and isinstance(node["strokes"], list):
+            for stroke in node["strokes"]:
+                if isinstance(stroke, dict) and stroke.get("type") == "SOLID":
+                    color = stroke.get("color", {})
+                    if color:
+                        color_info = {
+                            "r": round(color.get("r", 0) * 255),
+                            "g": round(color.get("g", 0) * 255),
+                            "b": round(color.get("b", 0) * 255),
+                            "a": color.get("a", 1)
+                        }
+                        if color_info not in styling["colors"]["strokes"]:
+                            styling["colors"]["strokes"].append(color_info)
+        
+        # Extract border radius
+        if "cornerRadius" in node:
+            radius = node["cornerRadius"]
+            if radius not in styling["border_radius"]:
+                styling["border_radius"].append(radius)
+        
+        # Extract opacity
+        if "opacity" in node:
+            opacity = node["opacity"]
+            if opacity not in styling["opacity_values"]:
+                styling["opacity_values"].append(opacity)
+        
+        # Extract layout mode
+        if "layoutMode" in node:
+            layout_mode = node["layoutMode"]
+            if layout_mode not in styling["layout_modes"]:
+                styling["layout_modes"].append(layout_mode)
+        
+        # Recursively analyze children
+        for child in node.get("children", []):
+            analyze_styles(child)
+    
+    analyze_styles(frame_data)
+    return styling
+
+def _find_images_and_media(frame_data: Dict) -> Dict:
+    """Find images and media elements."""
+    media = {
+        "images": [],
+        "icons": [],
+        "total_media": 0
+    }
+    
+    def find_media(node):
+        if not isinstance(node, dict):
+            return
+        
+        node_type = node.get("type", "")
+        node_name = node.get("name", "").lower()
+        
+        if node_type == "IMAGE":
+            media["images"].append({
+                "name": node.get("name", "unnamed"),
+                "id": node.get("id", "")
+            })
+            media["total_media"] += 1
+        elif any(keyword in node_name for keyword in ["icon", "logo", "svg"]):
+            media["icons"].append({
+                "name": node.get("name", "unnamed"),
+                "type": node_type,
+                "id": node.get("id", "")
+            })
+            media["total_media"] += 1
+        
+        # Check for image fills
+        if "fills" in node:
+            for fill in node.get("fills", []):
+                if isinstance(fill, dict) and fill.get("type") == "IMAGE":
+                    media["images"].append({
+                        "name": node.get("name", "unnamed") + " (background)",
+                        "id": node.get("id", ""),
+                        "type": "background_image"
+                    })
+                    media["total_media"] += 1
+        
+        # Recursively search children
+        for child in node.get("children", []):
+            find_media(child)
+    
+    find_media(frame_data)
+    return media
+
+def _analyze_layout_structure(frame_data: Dict) -> Dict:
+    """Analyze the layout structure and patterns."""
+    layout = {
+        "layout_type": "unknown",
+        "has_auto_layout": False,
+        "flex_direction": None,
+        "spacing_patterns": [],
+        "alignment_patterns": []
+    }
+    
+    # Check for auto layout
+    if "layoutMode" in frame_data:
+        layout["has_auto_layout"] = True
+        layout["layout_type"] = "flex"
+        layout["flex_direction"] = frame_data.get("layoutMode", "NONE")
+    
+    # Analyze spacing patterns
+    if "itemSpacing" in frame_data:
+        layout["spacing_patterns"].append(frame_data["itemSpacing"])
+    
+    # Analyze alignment
+    if "primaryAxisAlignItems" in frame_data:
+        layout["alignment_patterns"].append({
+            "primary": frame_data["primaryAxisAlignItems"],
+            "counter": frame_data.get("counterAxisAlignItems", "NONE")
+        })
+    
+    return layout
+
+def _calculate_complexity_score(summary: Dict) -> int:
+    """Calculate a complexity score from 1-10 based on frame analysis."""
+    score = 1
+    
+    # Add points for element count
+    total_elements = summary["component_hierarchy"]["total_elements"]
+    if total_elements > 20:
+        score += 3
+    elif total_elements > 10:
+        score += 2
+    elif total_elements > 5:
+        score += 1
+    
+    # Add points for depth
+    max_depth = summary["component_hierarchy"]["max_depth"]
+    if max_depth > 5:
+        score += 2
+    elif max_depth > 3:
+        score += 1
+    
+    # Add points for interactive elements
+    interactive_count = summary["interactive_elements"]["total_interactive"]
+    if interactive_count > 5:
+        score += 2
+    elif interactive_count > 2:
+        score += 1
+    
+    # Add points for unique colors
+    color_count = len(summary["styling_summary"]["colors"]["fills"])
+    if color_count > 10:
+        score += 1
+    
+    # Add points for media elements
+    media_count = summary["images_and_media"]["total_media"]
+    if media_count > 5:
+        score += 1
+    
+    return min(score, 10)  # Cap at 10
+
+def _suggest_react_components(summary: Dict) -> List[str]:
+    """Suggest appropriate React components based on analysis."""
+    suggestions = []
+    
+    # Base component
+    suggestions.append("Container/Layout Component")
+    
+    # Based on interactive elements
+    if summary["interactive_elements"]["buttons"]:
+        suggestions.append("Button Component")
+    
+    if summary["interactive_elements"]["inputs"]:
+        suggestions.append("Input/Form Components")
+    
+    # Based on text content
+    if summary["text_content"]["text_by_type"].get("headings"):
+        suggestions.append("Typography/Heading Components")
+    
+    # Based on layout
+    if summary["layout_analysis"]["has_auto_layout"]:
+        suggestions.append("Flexbox Layout Component")
+    
+    # Based on media
+    if summary["images_and_media"]["images"]:
+        suggestions.append("Image Component")
+    
+    if summary["images_and_media"]["icons"]:
+        suggestions.append("Icon Components")
+    
+    # Based on complexity
+    if summary["complexity_score"] > 7:
+        suggestions.append("Split into Multiple Sub-components")
+    
+    return suggestions
+
+def _generate_conversion_notes(summary: Dict) -> List[str]:
+    """Generate important notes for React conversion."""
+    notes = []
+    
+    # Complexity warnings
+    if summary["complexity_score"] > 8:
+        notes.append("⚠️ High complexity - consider breaking into smaller components")
+    
+    # Layout notes
+    if summary["layout_analysis"]["has_auto_layout"]:
+        notes.append("✅ Uses Figma Auto Layout - good for flexbox conversion")
+    else:
+        notes.append("📝 No Auto Layout detected - may need manual positioning")
+    
+    # Interactive element notes
+    interactive_count = summary["interactive_elements"]["total_interactive"]
+    if interactive_count > 0:
+        notes.append(f"🔄 {interactive_count} interactive elements found - add event handlers")
+    
+    # Media notes
+    media_count = summary["images_and_media"]["total_media"]
+    if media_count > 0:
+        notes.append(f"🖼️ {media_count} media elements - ensure proper image optimization")
+    
+    # Text content notes
+    text_elements = len(summary["text_content"]["text_elements"])
+    if text_elements > 10:
+        notes.append("📝 Many text elements - consider content management")
+    
+    # Color notes
+    color_count = len(summary["styling_summary"]["colors"]["fills"])
+    if color_count > 5:
+        notes.append(f"🎨 {color_count} unique colors - consider design system/theme")
+    
+    return notes
+
+@mcp.resource("figma://instructions")
+async def get_figma_to_react_instructions() -> str:
+    """
+    Provides instructions for using the Figma to React conversion tools.
+    Returns:  
+        str: Instructions for using the Figma to React conversion tools.  
+    """
+    with open("Instructions.md", "r") as f:
+        resource = f.read()
+    return resource
+
 
 if __name__ == "__main__":
     try:
