@@ -1953,3 +1953,14 @@
 2025-08-06 11:13:31,815 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
 2025-08-06 11:14:19,894 - Figma2React - INFO - Starting Figma2React MCP Server...
 2025-08-06 11:14:19,902 - Figma2React - INFO - FastMCP instance created successfully
+2025-08-06 11:24:03,810 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-08-06 11:24:03,818 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-08-06 11:33:30,322 - Figma2React5 - INFO - Figma2React MCP Server initialized successfully
+2025-08-06 11:33:30,364 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-08-06 11:33:30,366 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-08-06 11:33:30,367 - mcp.server.lowlevel.server - INFO - Processing request of type ReadResourceRequest
+2025-08-06 11:33:30,386 - mcp.server.lowlevel.server - INFO - Processing request of type ReadResourceRequest
+2025-08-06 11:33:30,388 - mcp.server.lowlevel.server - INFO - Processing request of type ReadResourceRequest
+2025-08-06 11:33:55,483 - mcp.server.lowlevel.server - INFO - Processing request of type ReadResourceRequest
+2025-08-06 11:34:03,802 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-08-06 11:34:03,810 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
