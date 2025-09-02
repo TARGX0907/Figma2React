@@ -1,0 +1,296 @@
+.main-menu {
+  min-height: 100vh;
+  min-height: -webkit-fill-available; /* Fix for iOS viewport */
+  width: 100vw;
+  max-width: var(--iphone-width);
+  margin: 0 auto;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.main-menu__header {
+  padding: var(--spacing-lg) var(--spacing-md) 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-menu__logo {
+  width: min(280px, 80vw);
+  height: min(110px, 28vw);
+  background-color: var(--primary-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.main-menu__logo:active {
+  transform: scale(0.98);
+}
+
+.logo-text {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-xl);
+  font-weight: 400;
+  color: var(--primary-black);
+  text-align: center;
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.main-menu__content {
+  flex: 1;
+  padding: var(--spacing-lg) var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-lg);
+}
+
+.menu-option {
+  display: flex;
+  justify-content: center;
+  margin: var(--spacing-md) 0;
+}
+
+.menu-button {
+  width: min(350px, 90vw);
+  height: var(--button-height);
+  min-height: var(--touch-target);
+  background-color: var(--grey-light);
+  border: none;
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 400;
+  color: var(--primary-black);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  touch-action: manipulation;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-button:hover,
+.menu-button:focus {
+  background-color: var(--primary-blue);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(102, 208, 253, 0.3);
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+.menu-button:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.menu-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.menu-button:hover::before {
+  left: 100%;
+}
+
+.menu-button span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Icon styles if needed */
+.menu-button__icon {
+  width: 24px;
+  height: 24px;
+  margin-right: var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Specific button styling */
+.home-button {
+  background: linear-gradient(135deg, var(--primary-blue), #0ea5e9);
+  color: var(--white);
+}
+
+.home-button:hover,
+.home-button:focus {
+  background: linear-gradient(135deg, #0ea5e9, var(--primary-blue));
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(102, 208, 253, 0.4);
+}
+
+.profile-button:hover,
+.profile-button:focus {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: var(--white);
+}
+
+.settings-button:hover,
+.settings-button:focus {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: var(--white);
+}
+
+.notifications-button:hover,
+.notifications-button:focus {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: var(--white);
+}
+
+/* Footer or additional content */
+.main-menu__footer {
+  padding: var(--spacing-md);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.version-info {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+  color: var(--grey-dark);
+  text-align: center;
+}
+
+/* iPhone-specific optimizations */
+@media screen and (max-width: 414px) {
+  .main-menu__logo {
+    width: min(250px, 75vw);
+    height: min(95px, 25vw);
+  }
+  
+  .logo-text {
+    font-size: var(--font-size-lg);
+  }
+  
+  .menu-button {
+    width: min(320px, 85vw);
+    font-size: var(--font-size-md);
+    height: var(--button-height);
+  }
+  
+  .main-menu__content {
+    padding: var(--spacing-md) var(--spacing-sm);
+    gap: var(--spacing-md);
+  }
+  
+  .menu-option {
+    margin: var(--spacing-sm) 0;
+  }
+}
+
+/* iPhone SE and smaller */
+@media screen and (max-width: 375px) {
+  .main-menu__logo {
+    width: min(220px, 70vw);
+    height: min(85px, 22vw);
+  }
+  
+  .logo-text {
+    font-size: var(--font-size-md);
+  }
+  
+  .menu-button {
+    width: min(300px, 85vw);
+    font-size: var(--font-size-sm);
+    height: 44px;
+  }
+  
+  .main-menu__content {
+    gap: var(--spacing-sm);
+  }
+  
+  .main-menu__header {
+    padding: var(--spacing-md) var(--spacing-sm) 0;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .main-menu__header {
+    padding: var(--spacing-sm) var(--spacing-md) 0;
+  }
+  
+  .main-menu__logo {
+    width: min(200px, 60vw);
+    height: min(75px, 20vw);
+  }
+  
+  .main-menu__content {
+    padding: var(--spacing-md) var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+  
+  .menu-option {
+    margin: var(--spacing-xs) 0;
+  }
+  
+  .menu-button {
+    height: 40px;
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .main-menu__logo {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+  
+  .menu-button {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  }
+  
+  .menu-button:hover,
+  .menu-button:focus {
+    box-shadow: 0 6px 24px rgba(102, 208, 253, 0.3);
+  }
+}
+
+/* Safe area adjustments for newer iPhones */
+@supports (padding: max(0px)) {
+  .main-menu {
+    padding-top: max(var(--spacing-lg), env(safe-area-inset-top));
+    padding-bottom: max(var(--spacing-md), env(safe-area-inset-bottom));
+  }
+}
+
+/* Touch improvements */
+@media (hover: none) and (pointer: coarse) {
+  .menu-button:hover {
+    transform: none;
+    background-color: var(--grey-light);
+    color: var(--primary-black);
+  }
+  
+  .menu-button:active {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    transform: scale(0.96);
+  }
+}

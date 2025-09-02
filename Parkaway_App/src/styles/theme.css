@@ -1,0 +1,157 @@
+/* iPhone-Optimized Theme Variables */
+:root {
+  /* Colors */
+  --primary-blue: #66D0FD;
+  --primary-black: #020202;
+  --white: #FFFFFF;
+  --grey-light: #D9D9D9;
+  --grey-medium: #F5F5F5;
+  --grey-dark: #FAFAFA;
+  
+  /* Typography */
+  --font-family-primary: 'IM FELL DW Pica SC', serif;
+  --font-family-secondary: 'Kalam', cursive;
+  
+  /* iPhone-optimized Font Sizes */
+  --font-size-xxl: 2.25rem;   /* 36px - for large headings */
+  --font-size-xl: 2rem;       /* 32px - for logos */
+  --font-size-lg: 1.5rem;     /* 24px - for buttons */
+  --font-size-md: 1.125rem;   /* 18px - for labels */
+  --font-size-sm: 0.875rem;   /* 14px - for small text */
+  --font-size-xs: 0.75rem;    /* 12px - for very small text */
+  
+  /* iPhone-optimized Spacing */
+  --spacing-xs: 0.5rem;   /* 8px */
+  --spacing-sm: 0.75rem;  /* 12px */
+  --spacing-md: 1rem;     /* 16px */
+  --spacing-lg: 1.5rem;   /* 24px */
+  --spacing-xl: 2rem;     /* 32px */
+  --spacing-xxl: 2.5rem;  /* 40px */
+  
+  /* iPhone Screen Dimensions */
+  --iphone-width: 390px;      /* iPhone 14/15 standard width */
+  --iphone-width-mini: 375px; /* iPhone Mini width */
+  --iphone-width-plus: 414px; /* iPhone Plus width */
+  --iphone-width-pro: 393px;  /* iPhone Pro width */
+  
+  /* Layout */
+  --container-max-width: var(--iphone-width);
+  --border-radius: 8px;
+  --border-radius-lg: 12px;
+  
+  /* Touch-friendly sizes */
+  --touch-target: 44px;       /* Apple's recommended minimum touch target */
+  --button-height: 50px;      /* Comfortable button height */
+  --input-height: 44px;       /* Standard input height */
+}
+
+/* iPhone-optimized Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent; /* Remove tap highlight on iOS */
+}
+
+html {
+  -webkit-text-size-adjust: 100%; /* Prevent text scaling on iOS */
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-family-primary);
+  line-height: 1.4; /* Tighter line height for mobile */
+  color: var(--primary-black);
+  height: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: var(--container-max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  min-height: 100vh;
+}
+
+/* iPhone-specific responsive utilities */
+@media screen and (max-width: 414px) {
+  :root {
+    --spacing-md: 0.875rem; /* 14px */
+    --spacing-lg: 1.25rem;  /* 20px */
+    --font-size-lg: 1.375rem; /* 22px */
+  }
+  
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+}
+
+@media screen and (max-width: 375px) {
+  :root {
+    --container-max-width: var(--iphone-width-mini);
+    --font-size-xl: 1.75rem; /* 28px */
+    --font-size-lg: 1.25rem; /* 20px */
+    --spacing-lg: 1rem;      /* 16px */
+  }
+}
+
+/* iPhone SE and smaller screens */
+@media screen and (max-width: 320px) {
+  :root {
+    --font-size-xl: 1.5rem;  /* 24px */
+    --font-size-lg: 1.125rem; /* 18px */
+    --spacing-xl: 1.5rem;    /* 24px */
+  }
+}
+
+/* iPhone Pro Max and larger screens */
+@media screen and (min-width: 428px) {
+  :root {
+    --container-max-width: 428px;
+    --font-size-xxl: 2.5rem; /* 40px */
+    --font-size-xl: 2.25rem; /* 36px */
+  }
+}
+
+/* Safe area support for iPhone X and newer */
+@supports (padding: max(0px)) {
+  .container {
+    padding-left: max(var(--spacing-md), env(safe-area-inset-left));
+    padding-right: max(var(--spacing-md), env(safe-area-inset-right));
+  }
+  
+  .system-bar {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* Touch-friendly interactive elements */
+button, .button, input[type="button"], input[type="submit"] {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  touch-action: manipulation; /* Improve touch responsiveness */
+}
+
+input, textarea, select {
+  min-height: var(--input-height);
+  font-size: 16px; /* Prevent zoom on iOS */
+}
+
+/* Smooth scrolling for iOS */
+* {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Fix for iOS viewport */
+html, body {
+  height: 100%;
+  height: -webkit-fill-available;
+}
+
+.App {
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+}

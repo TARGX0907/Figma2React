@@ -265,7 +265,7 @@ async def download_figma_design(file_key: str, file_name: str) -> Dict[str, Any]
     
     figma_data = figma_obj_to_dict(file_obj)
 
-    figma_data = clean_figma_json(figma_data)
+    # figma_data = clean_figma_json(figma_data)
 
     logger.info(f"Figma file data retrieved for key: {file_key}", figma_data)
     if not figma_data:
@@ -376,7 +376,7 @@ async def get_page_index(downloaded_file: str, page_name: str) -> Dict[str, Any]
     Retrieves the index of a specific page by name from a downloaded Figma file.
 
     Args:
-        downloaded_file (str): Path to the downloaded Figma JSON file.
+        downloaded_file (str): Path to the downloaded Figma JSON file. Example: "my_design.json" 
         page_name (str): Name of the page to find. Prompt the user for the page name.
             
     Returns:      
@@ -478,6 +478,8 @@ async def get_frames_order(downloaded_file: str, page_no: int, order_by: str = "
         
         # Collect all frames and extract their interaction data
         for idx, child in enumerate(page["children"]):
+            if not isinstance(child, dict):
+                continue  # Skip non-dict children
             if child.get("type") == "FRAME":
                 absolute_bounding_box = child.get("absoluteBoundingBox", {})
                 frame_info = {
@@ -1107,7 +1109,7 @@ def get_embedding_model(model_type: str = "text"):
     
     return None
 
-@mcp.tool()
+#@mcp.tool()
 async def download_figma_frame_image_data(
     file_key: str, 
     frame_id: str, 
@@ -1191,7 +1193,7 @@ def analyze_ui_patterns(embedding, text_features):
         "complexity_score": float(std_activation * len(high_activation_indices))
     }
 
-@mcp.tool()
+#@mcp.tool()
 async def get_figma_frame_embedding(
     page_no: int, 
     frame_no: int, 
@@ -1291,7 +1293,7 @@ async def get_figma_frame_embedding(
             "embedding": None
         }
 
-@mcp.tool()
+#@mcp.tool()
 async def compare_frame_embeddings(
     embedding1: List[float],
     embedding2: List[float],
@@ -1383,7 +1385,7 @@ def extract_file_key_from_filename(filename: str) -> Optional[str]:
     # For now, return None and handle in calling code
     return None
 
-@mcp.tool()
+#@mcp.tool()
 async def compare_existing_code(appName: str, filename: str, proposed_code: str) -> Dict[str, Any]:
     """
     Compare proposed code with existing file content to identify redundancy and suggest optimizations.
@@ -1580,7 +1582,7 @@ def _estimate_token_savings(existing: str, proposed: str, optimized: Optional[st
     
     return max(0, existing_tokens - optimized_tokens)
 
-@mcp.tool()
+#@mcp.tool()
 async def summarize_figma_frame(frame_data: Dict[str, Any]) -> Dict[str, Any]:
     """
     Generate a comprehensive summary of a Figma frame's structure and content.
@@ -1682,7 +1684,7 @@ def _analyze_component_hierarchy(frame_data: Dict) -> Dict:
         hierarchy["total_elements"] += 1
         hierarchy["max_depth"] = max(hierarchy["max_depth"], depth)
         
-        node_type = node.get("type", "UNKNOWN")
+        node_type = node.get("type", "unknown")
         hierarchy["element_types"][node_type] = hierarchy["element_types"].get(node_type, 0) + 1
         
         # Build structure representation
@@ -2068,7 +2070,6 @@ async def get_figma_to_react_instructions() -> str:
     with open("Instructions.md", "r") as f:
         resource = f.read()
     return resource
-
 
 if __name__ == "__main__":
     try:

@@ -512,11 +512,9 @@ def main():
         if figma_url and import_button:
             if input_type == "🎨 Figma":
                 with st.spinner("🔄 Importing Figma design..."):
-                    result = run_async(figma_to_json(
-                        figma_url=figma_url,
-                        depth=depth_limit if depth_limit else None,
-                        include_vector_paths=include_vectors,
-                        output_file="figma_data.json"
+                    result = run_async(download_figma_design(
+                        file_key=figma_url,
+                        file_name="figma_data.json"
                     ))
                     
                     if result.get('success'):

@@ -1,0 +1,556 @@
+.home {
+  min-height: 100vh;
+  min-height: -webkit-fill-available; /* Fix for iOS viewport */
+  width: 100vw;
+  max-width: var(--iphone-width);
+  margin: 0 auto;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.home__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.home__map-container {
+  flex: 1;
+  position: relative;
+  min-height: 60vh;
+  background: var(--grey-light);
+  overflow: hidden;
+  border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
+}
+
+.home__map {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: url('../assets/images/parking_map.svg') center/cover no-repeat;
+  background-color: var(--grey-light);
+  position: relative;
+}
+
+.home__map img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.map-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Map overlay elements */
+.map-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.map-controls {
+  position: absolute;
+  top: var(--spacing-lg);
+  right: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  pointer-events: auto;
+}
+
+.map-control-button {
+  width: var(--touch-target);
+  height: var(--touch-target);
+  background: var(--white);
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  touch-action: manipulation;
+}
+
+.map-control-button:hover,
+.map-control-button:focus {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+.map-control-button:active {
+  transform: scale(0.95);
+}
+
+.zoom-in,
+.zoom-out {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--primary-black);
+  line-height: 1;
+}
+
+.location-button {
+  background: var(--primary-blue);
+  color: var(--white);
+}
+
+.location-button:hover,
+.location-button:focus {
+  background: #0ea5e9;
+}
+
+/* Parking markers */
+.parking-marker {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background: var(--primary-blue);
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.parking-marker:hover {
+  transform: scale(1.2);
+  background: #0ea5e9;
+  z-index: 20;
+}
+
+.parking-marker.available {
+  background: #10b981;
+}
+
+.parking-marker.occupied {
+  background: #ef4444;
+}
+
+.parking-marker.reserved {
+  background: #f59e0b;
+}
+
+/* Position markers on map */
+.parking-marker:nth-child(1) {
+  top: 30%;
+  left: 40%;
+}
+
+.parking-marker:nth-child(2) {
+  top: 50%;
+  left: 60%;
+}
+
+.parking-marker:nth-child(3) {
+  top: 70%;
+  left: 30%;
+}
+
+.home__bottom-section {
+  background: var(--white);
+  padding: var(--spacing-lg) var(--spacing-md);
+  border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  position: relative;
+}
+
+.home__search-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.search-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.search-title {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--primary-black);
+  margin: 0;
+}
+
+.filter-button {
+  background: var(--grey-light);
+  border: none;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-sm) var(--spacing-md);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+  color: var(--primary-black);
+  min-height: var(--touch-target);
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.filter-button:hover,
+.filter-button:focus {
+  background: var(--primary-blue);
+  color: var(--white);
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+.filter-button:active {
+  transform: scale(0.98);
+}
+
+.search-input-container {
+  position: relative;
+  margin-bottom: var(--spacing-md);
+}
+
+.search-input {
+  width: 100%;
+  height: var(--input-height);
+  min-height: var(--touch-target);
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-md) var(--spacing-xl);
+  border: 2px solid var(--grey-light);
+  border-radius: var(--border-radius-lg);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-md);
+  color: var(--primary-black);
+  background: var(--white);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.search-input:focus {
+  border-color: var(--primary-blue);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(102, 208, 253, 0.1);
+}
+
+.search-input::placeholder {
+  color: var(--grey-dark);
+  opacity: 0.7;
+}
+
+.search-icon {
+  position: absolute;
+  left: var(--spacing-md);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: var(--grey-dark);
+  pointer-events: none;
+}
+
+.home__booking-section {
+  text-align: center;
+}
+
+.booking-info {
+  margin-bottom: var(--spacing-lg);
+}
+
+.booking-title {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-md);
+  font-weight: 400;
+  color: var(--primary-black);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.booking-subtitle {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  color: var(--grey-dark);
+  margin: 0;
+}
+
+.home__book-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  touch-action: manipulation;
+  padding: 0;
+  margin: 0 auto;
+  display: block;
+}
+
+.home__book-button:hover,
+.home__book-button:focus {
+  transform: scale(1.02);
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-lg);
+}
+
+.home__book-button:active {
+  transform: scale(0.98);
+}
+
+.home__book-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.book-rectangle {
+  width: min(350px, 90vw);
+  height: var(--button-height);
+  min-height: var(--touch-target);
+  background: linear-gradient(135deg, var(--primary-blue), #0ea5e9);
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(102, 208, 253, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.book-rectangle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.home__book-button:hover .book-rectangle::before {
+  left: 100%;
+}
+
+.book-rectangle:hover {
+  background: linear-gradient(135deg, #0ea5e9, var(--primary-blue));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(102, 208, 253, 0.4);
+}
+
+.book-text {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--white);
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Quick stats */
+.quick-stats {
+  display: flex;
+  justify-content: space-around;
+  margin: var(--spacing-lg) 0;
+  padding: var(--spacing-md);
+  background: var(--grey-light);
+  border-radius: var(--border-radius);
+}
+
+.stat-item {
+  text-align: center;
+  flex: 1;
+}
+
+.stat-number {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0;
+}
+
+.stat-label {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-xs);
+  color: var(--grey-dark);
+  margin: var(--spacing-xs) 0 0 0;
+}
+
+/* iPhone-specific optimizations */
+@media screen and (max-width: 414px) {
+  .home__map-container {
+    min-height: 55vh;
+  }
+  
+  .home__bottom-section {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+  
+  .search-title {
+    font-size: var(--font-size-md);
+  }
+  
+  .book-text {
+    font-size: var(--font-size-md);
+  }
+  
+  .book-rectangle {
+    width: min(320px, 85vw);
+    height: var(--button-height);
+  }
+  
+  .map-controls {
+    top: var(--spacing-md);
+    right: var(--spacing-sm);
+  }
+  
+  .parking-marker {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .quick-stats {
+    padding: var(--spacing-sm);
+  }
+  
+  .stat-number {
+    font-size: var(--font-size-md);
+  }
+}
+
+/* iPhone SE and smaller */
+@media screen and (max-width: 375px) {
+  .home__map-container {
+    min-height: 50vh;
+  }
+  
+  .search-title {
+    font-size: var(--font-size-sm);
+  }
+  
+  .book-text {
+    font-size: var(--font-size-sm);
+  }
+  
+  .book-rectangle {
+    width: min(300px, 85vw);
+    height: 44px;
+  }
+  
+  .search-input {
+    height: 44px;
+    font-size: var(--font-size-sm);
+  }
+  
+  .parking-marker {
+    width: 24px;
+    height: 24px;
+    border-width: 2px;
+  }
+  
+  .map-control-button {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .quick-stats {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  
+  .stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .home__map-container {
+    min-height: 40vh;
+  }
+  
+  .home__bottom-section {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .quick-stats {
+    margin: var(--spacing-sm) 0;
+    padding: var(--spacing-sm);
+  }
+  
+  .booking-info {
+    margin-bottom: var(--spacing-sm);
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .parking-marker {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  .book-rectangle {
+    box-shadow: 0 6px 20px rgba(102, 208, 253, 0.3);
+  }
+  
+  .home__bottom-section {
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Safe area adjustments */
+@supports (padding: max(0px)) {
+  .home {
+    padding-bottom: max(var(--spacing-md), env(safe-area-inset-bottom));
+  }
+  
+  .home__bottom-section {
+    padding-bottom: max(var(--spacing-lg), calc(var(--spacing-lg) + env(safe-area-inset-bottom)));
+  }
+}
+
+/* Touch improvements */
+@media (hover: none) and (pointer: coarse) {
+  .parking-marker:hover {
+    transform: none;
+  }
+  
+  .parking-marker:active {
+    transform: scale(1.1);
+  }
+  
+  .map-control-button:hover {
+    transform: none;
+  }
+  
+  .map-control-button:active {
+    transform: scale(0.9);
+  }
+  
+  .book-rectangle:hover {
+    transform: none;
+    background: linear-gradient(135deg, var(--primary-blue), #0ea5e9);
+  }
+}

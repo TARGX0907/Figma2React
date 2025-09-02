@@ -19,9 +19,6 @@
    8. Update required modules in `appName/package.json`.
 
 **Guidelines for Code Generation:**
-- before generating any code and modifying the files, analyze the existing codebase and relevant assets to avoid duplication and redundant code generation.
-- In case files already present then check the content in detail before modifying anything.
-- Focus on generating maintainable UI components than business logic as developer will fill in the logic needed.
 - Extract typography, color, and spacing to CSS variables/theme.
 - Ensure responsive design (CSS Grid, Flexbox, media queries):
   * Use relative units (%, em, rem) rather than fixed pixel values
@@ -71,17 +68,6 @@
       "components": [ "<ComponentName1>" ],
       "styles": [ "<StyleName1>" ],
       "images": [ "<ImageFileName1>" ],
-      "interactions": [
-        {
-          "interaction_name": "<InteractionName>",
-          "type": "<click|hover|scroll|navigation>",
-          "description": "<What it does>",
-          "source": "<ComponentOrElement>",
-          "target": "<ComponentOrPage>",
-          "parameters": ["<param1>", "<param2>"],
-          "status": "<pending|complete>"
-        }
-      ],
       "pending": [
         { "description": "<Pending task>", "parameters": ["<RelatedComponent>", "<LibraryOrTool>", "<OptionalNodeID>"] }
       ]
@@ -92,15 +78,6 @@
     "components": [ "<ComponentName1>" ],
     "styles": [ "<StyleName1>" ],
     "images": [ "<ImageFileName1>" ],
-    "interactions": [
-      {
-        "interaction_name": "<InteractionName>",
-        "type": "<routing|state-management|form-handling|api-calls>",
-        "description": "<What it does>",
-        "implementation": "<React Router|useState|useEffect|axios>",
-        "status": "<pending|complete>"
-      }
-    ],
     "pending": [
       { "description": "<Pending task>", "parameters": ["<RelatedComponent>", "<LibraryOrTool>", "<OptionalNodeID>"] }
     ]

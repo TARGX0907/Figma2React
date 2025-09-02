@@ -11,5 +11,39 @@ wheels/
 
 .env
 
+# Large files (GitHub limit is 100MB)
 NormSafe.json
+*.json.large
 react-template.zip
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Large datasets
+*.csv.large
+*.parquet
+*.h5
+
+# Figma exports (large files)
+figma_exports/
+*.figma.json
+
+# Node modules
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
