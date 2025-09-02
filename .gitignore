@@ -43,6 +43,7 @@ logs/
 *.swp
 *.swo
 
+.env 
 # OS files
 .DS_Store
 Thumbs.db
