@@ -1,0 +1,43 @@
+{
+  "components": [
+    { "component_name": "<ComponentName>", "description": "<Purpose>" }
+  ],
+  "images": [ "<ImageFileName>" ],
+  "styles": [
+    { "style_name": "<StyleName>", "description": "<Scope>" }
+  ],
+  "interactions": [
+    {
+      "interaction_name": "<InteractionName>",
+      "type": "<click|hover|scroll|navigation>",
+      "description": "<What it does>",
+      "source": "<ComponentOrElement>",
+      "target": "<ComponentOrPage>",
+      "parameters": ["<param1>", "<param2>"],
+      "status": "<pending|complete>"
+    }
+  ],
+  "frame": [
+    {
+      "NodeId": "<NodeId>",
+      "frame_no": "<FrameNumber>",
+      "frame_name": "<FrameName>",
+      "description": "<Summary>",
+      "components": [ "<ComponentName1>" ],
+      "styles": [ "<StyleName1>" ],
+      "images": [ "<ImageFileName1>" ],
+      "pending": [
+        { "description": "<Pending task>", "parameters": ["<RelatedComponent>", "<LibraryOrTool>", "<OptionalNodeID>"] }
+      ]
+    }
+  ],
+  "app.js": {
+    "description": "<Summary>",
+    "components": [ "<ComponentName1>" ],
+    "styles": [ "<StyleName1>" ],
+    "images": [ "<ImageFileName1>" ],
+    "pending": [
+      { "description": "<Pending task>", "parameters": ["<RelatedComponent>", "<LibraryOrTool>", "<OptionalNodeID>"] }
+    ]
+  }
+}

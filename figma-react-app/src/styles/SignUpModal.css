@@ -1,0 +1,203 @@
+/* Sign Up Modal Styles */
+.sign-up-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 530px;
+  height: 612px;
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 40px 30px;
+  z-index: 1000;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+.modal-title {
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 36px;
+  color: #2B2B2B;
+  margin-bottom: 20px;
+}
+
+.modal-description {
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  color: #5E5E5E;
+  margin-bottom: 30px;
+  max-width: 363px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-label {
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  color: #5E5E5E;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  height: 50px;
+  border: 0.7px solid #CECECE;
+  border-radius: 4px;
+  padding: 14px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 16px;
+  color: #CECECE;
+  background: white;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #F59B32;
+  color: #2B2B2B;
+}
+
+.form-input::placeholder {
+  color: #CECECE;
+}
+
+.phone-input-container {
+  position: relative;
+}
+
+.phone-input {
+  padding-left: 120px;
+}
+
+.country-selector {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.flag-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 2px;
+}
+
+.chevron-icon {
+  width: 20px;
+  height: 20px;
+  color: #5E5E5E;
+}
+
+.divider {
+  text-align: center;
+  margin: 20px 0;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 220px;
+  height: 1px;
+  background: #F59B32;
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+.divider-text {
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: #5E5E5E;
+  background: white;
+  padding: 0 15px;
+}
+
+.submit-button {
+  width: 100%;
+  height: 40px;
+  background: #2B2B2B;
+  border-radius: 4px;
+  border: none;
+  color: #F59B32;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: background-color 0.3s ease;
+}
+
+.submit-button:hover {
+  background: #1a1a1a;
+}
+
+.sign-in-link {
+  text-align: center;
+}
+
+.sign-in-text {
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #5E5E5E;
+}
+
+.sign-in-link-text {
+  color: #F59B32;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.sign-in-link-text:hover {
+  color: #e0861f;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sign-up-modal {
+    width: 90vw;
+    height: auto;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px 20px;
+  }
+  
+  .divider::before,
+  .divider::after {
+    width: calc(50% - 30px);
+  }
+}

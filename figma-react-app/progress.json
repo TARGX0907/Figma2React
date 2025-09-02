@@ -1,0 +1,90 @@
+{
+  "components": [
+    {
+      "component_name": "SignUpModal",
+      "description": "Sign-up form modal with full name, email, mobile number fields and OTP button",
+      "path": "src/components/SignUpModal.jsx"
+    }
+  ],
+  "pages": [
+    {
+      "page_name": "App",
+      "components": [
+        "SignUpModal"
+      ],
+      "styles": [
+        "App.css",
+        "SignUpModal.css"
+      ],
+      "images": [],
+      "path": "src/App.js",
+      "pending": []
+    }
+  ],
+  "styles": [
+    {
+      "style_name": "SignUpModal",
+      "description": "Styles for the sign-up modal component including form fields, buttons, and responsive design",
+      "path": "src/styles/SignUpModal.css"
+    },
+    {
+      "style_name": "App",
+      "description": "Main application styles and layout",
+      "path": "src/App.css"
+    }
+  ],
+  "images": [],
+  "interactions": [
+    {
+      "interaction_name": "SignUpFormSubmit",
+      "type": "click",
+      "description": "Handles form submission to send OTP",
+      "source": "SignUpModal submit button",
+      "target": "OTP verification (to be implemented)",
+      "parameters": [
+        "formData"
+      ],
+      "status": "complete"
+    },
+    {
+      "interaction_name": "SignInNavigation",
+      "type": "click",
+      "description": "Navigates to sign in page/modal",
+      "source": "Sign in link",
+      "target": "Sign in page (to be implemented)",
+      "parameters": [],
+      "status": "pending"
+    }
+  ],
+  "frame": [
+    {
+      "NodeId": "5607:2391",
+      "frame_no": "0",
+      "frame_name": "sign up popup",
+      "description": "Sign-up form modal with full name, email, mobile number fields and OTP button - COMPLETED",
+      "components": [
+        "SignUpModal"
+      ],
+      "styles": [
+        "SignUpModal.css"
+      ],
+      "images": [],
+      "pending": []
+    }
+  ],
+  "app.tsx": {
+    "description": "Main application component with sign-up modal integration",
+    "components": [
+      "SignUpModal"
+    ],
+    "pages": [
+      "App"
+    ],
+    "styles": [
+      "App.css",
+      "SignUpModal.css"
+    ],
+    "images": [],
+    "pending": []
+  }
+}
